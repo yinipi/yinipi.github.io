@@ -9,47 +9,51 @@
 <meta property="og:description" content="Deux cartes matérielles (émetteur RF et dongle USB) et une application Python pour programmer en EEPROM les jalons haptiques d'une télécommande de présentation.">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230b2b22'/%3E%3Crect x='7' y='7' width='10' height='10' stroke='%23e0b872' stroke-width='1.6' fill='none'/%3E%3Cpath d='M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5' stroke='%23e0b872' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='3' fill='%230c1f19'/%3E%3Crect x='7' y='7' width='10' height='10' stroke='%23e6b36e' stroke-width='1.6' fill='none'/%3E%3Cpath d='M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5' stroke='%23e6b36e' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c1f19">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<script>addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt')});</script>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.min.js","three/addons/":"../vendor/three/examples/jsm/"}}</script>
 </head>
 <body data-theme="programming" data-page="haptipointer">
 
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="topnav">
   <div class="topnav-inner">
-    <a href="../index.html" class="mark">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <rect x="7" y="7" width="10" height="10" stroke="#e0b872" stroke-width="1.6"/>
-        <path d="M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5" stroke="#e0b872" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      JOSPEN N.
+    <a href="../index.html" class="mark" aria-label="Jospen Ngalamou Yinipi, accueil">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" stroke="#e6b36e" stroke-width="1.6"/><path d="M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5" stroke="#e6b36e" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Jospen Ngalamou
     </a>
-    <nav class="links">
-      <a href="../index.html#about">À propos</a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="../index.html#about">Profil</a>
       <a href="../index.html#skills">Compétences</a>
       <a href="../index.html#projects">Projets</a>
       <a href="../index.html#experience">Parcours</a>
+      <a href="../index.html#contact">Contact</a>
     </nav>
-    <a href="../index.html#contact" class="navcta">Me contacter</a>
-    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+    <a href="../main.pdf" class="navcta" target="_blank" rel="noopener">CV (PDF)</a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
     </button>
   </div>
-  <nav class="mobile-menu">
-    <a href="../index.html#about">À propos</a>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation mobile">
+    <a href="../index.html#about">Profil</a>
     <a href="../index.html#skills">Compétences</a>
     <a href="../index.html#projects">Projets</a>
     <a href="../index.html#experience">Parcours</a>
     <a href="../index.html#contact">Contact</a>
+    <a href="../main.pdf" target="_blank" rel="noopener">CV (PDF)</a>
   </nav>
 </header>
 
-<div class="proj-header" data-mark="01">
+<div class="proj-header" id="contenu" data-mark="01">
   <div class="wrap">
-    <a href="../index.html#projects" class="back">← Retour aux projets</a>
+    <a href="../index.html#projects" class="back">← Tous les projets</a>
     <div class="ic-partno">PROJ-001</div>
-    <h1>HaptiPointer Studio</h1>
+    <h1 style="view-transition-name:vt-001">HaptiPointer Studio</h1>
     <div class="term-shell">
       <div class="term-bar"><span class="dot r"></span><span class="dot a"></span><span class="dot g"></span></div>
       <div class="term-body"><span class="prompt">$</span> python3 haptipointer_studio.py --port /dev/ttyACM0</div>
@@ -87,10 +91,96 @@
   </div>
 </div>
 
+<!-- ============ ASSEMBLAGE 3D : HAPTIPOINTER ============ -->
+<section class="proj-atelier" aria-labelledby="hp-atelier-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title" id="hp-atelier-title">HaptiPointer en 3D</h2>
+      <p class="sec-sub">Les vraies cartes, exportées de KiCad. Faites défiler pour assembler la télécommande et établir la liaison radio.</p>
+    </div>
+  </div>
+  <div class="scrolly" data-hapti-scene data-base="../img/models/">
+    <div class="scrolly-stage">
+      <canvas aria-label="Assemblage 3D de la télécommande HaptiPointer et de son dongle USB"></canvas>
+      <p class="pv-status" role="status">Chargement des cartes 3D…</p>
+    </div>
+    <div class="scrolly-steps">
+      <article class="scene-step is-active">
+        <div class="step-card">
+          <p class="step-index">PROJ-001</p>
+          <h3>Une télécommande qui vibre au bon moment</h3>
+          <p>Deux cartes conçues sous KiCad : la télécommande que l'orateur garde en main, et un dongle USB qui lui parle par radio.</p>
+          <p>Faites défiler pour l'assembler.</p>
+          <button type="button" class="step-skip" data-skip-assembly>Voir l'assemblage complet</button>
+        </div>
+      </article>
+      <article class="scene-step">
+        <div class="step-card">
+          <p class="step-index">1 / 4</p>
+          <h3>La télécommande</h3>
+          <p>Un ATmega32U4 avec USB natif, les boutons « suivant » et « laser », le connecteur du moteur vibrant et celui du pointeur laser.</p>
+          <ul class="chips"><li>ATmega32U4</li><li>USB natif</li><li>Moteur vibrant</li></ul>
+        </div>
+      </article>
+      <article class="scene-step">
+        <div class="step-card">
+          <p class="step-index">2 / 4</p>
+          <h3>L'écran TFT 1,4 pouce</h3>
+          <p>Ses quatre broches s'enfichent sur J6. Il affiche le temps écoulé, la diapositive en cours et le prochain jalon.</p>
+          <ul class="chips"><li>4 broches</li><li>Connecteur J6</li><li>Chrono et jalons</li></ul>
+        </div>
+      </article>
+      <article class="scene-step">
+        <div class="step-card">
+          <p class="step-index">3 / 4</p>
+          <h3>Le module radio</h3>
+          <p>Un NRF24L01 à 2,4 GHz, enfiché sur son connecteur 2 × 4. Le même module équipe le dongle.</p>
+          <ul class="chips"><li>NRF24L01</li><li>2,4 GHz</li><li>SPI</li></ul>
+        </div>
+      </article>
+      <article class="scene-step">
+        <div class="step-card">
+          <p class="step-index">4 / 4</p>
+          <h3>Le dongle USB</h3>
+          <p>Branché sur le PC, il reçoit les ordres de l'application Python par un port série virtuel et les relaie par radio.</p>
+          <ul class="chips"><li>USB CDC</li><li>NRF24L01</li></ul>
+        </div>
+      </article>
+      <article class="scene-step">
+        <div class="step-card">
+          <h3>La liaison complète</h3>
+          <p>L'application envoie un jalon, le dongle le transmet, la télécommande vibre et passe à la diapositive suivante.</p>
+          <p class="step-note">L'écran TFT et les modules radio sont modélisés à part : ils manquaient à l'export KiCad.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <div class="proj-body">
   <div class="proj-main">
     <h2>Contexte &amp; objectif système</h2>
     <p>Permettre aux orateurs de maîtriser le timing de leurs présentations grâce à des alertes haptiques silencieuses et programmables, sans nécessiter de recompilation de firmware à chaque changement d'horaire.</p>
+
+    <h2>Les deux cartes en 3D</h2>
+    <p>Les mêmes cartes, écran et modules radio en place, à faire tourner librement. Retirez le vernis pour voir le routage du cuivre, ou séparez les couches avec la vue éclatée.</p>
+    <div class="pcb-viewer" data-pcb-viewer data-base="../img/models/" data-models='[{"label": "Télécommande (émetteur)", "src": "main_cart", "caption": "Carte émettrice : ATmega32U4, liaison radio 2,4 GHz avec antenne imprimée, moteur vibrant et alimentation sur pile."}, {"label": "Dongle USB (récepteur)", "src": "receiver_cart", "caption": "Dongle récepteur au format clé USB : il reçoit les trames radio et dialogue avec l&#39;application par port série virtuel."}, {"label": "Assemblage complet", "src": "assembly:hapti", "caption": "Les deux cartes assemblées : écran TFT sur J6, modules radio NRF24L01 et liaison 2,4 GHz entre la télécommande et le dongle."}]'>
+    <div class="pv-tabs" role="group" aria-label="Choisir la carte"></div>
+    <div class="pv-stage">
+      <canvas role="img" aria-label="Modèle 3D de la carte"></canvas>
+      <p class="pv-status">Chargement de la carte…</p>
+      <p class="pv-hint">Faites glisser pour tourner la carte</p>
+    </div>
+    <div class="pv-bar">
+      <p class="pv-caption"></p>
+      <div class="pv-tools">
+        <button type="button" data-act="mask" aria-pressed="false">Retirer le vernis</button>
+        <button type="button" data-act="explode" aria-pressed="false">Vue éclatée</button>
+        <button type="button" data-act="top">Vue de dessus</button>
+        <button type="button" data-act="reset">Recentrer</button>
+      </div>
+    </div>
+  </div>
 
     <div class="hardware-showcase" data-tag="HARDWARE // 01">
       <div class="badge-glow">● Carte 1 — Télécommande émettrice</div>
@@ -129,10 +219,11 @@
 
   <aside class="proj-side">
     <div class="side-box">
-      <h3>// Fiche technique</h3>
+      <h3>Fiche technique</h3>
       <table>
         <tr><td class="k">MCU</td><td>ATmega32U4</td></tr>
         <tr><td class="k">Radio</td><td>NRF24L01 (2,4&nbsp;GHz)</td></tr>
+        <tr><td class="k">Écran</td><td>TFT 1,4&nbsp;pouce, 4 broches</td></tr>
         <tr><td class="k">Retour</td><td>Moteur vibrant haptique</td></tr>
         <tr><td class="k">Protocole</td><td>USB CDC (série virtuel)</td></tr>
         <tr><td class="k">Logiciel</td><td>Python 3 (Tkinter)</td></tr>
@@ -143,13 +234,16 @@
 </div>
 
 <div class="prevnext">
-  <a href="proj-009.html"><span class="lbl">← Projet précédent</span>Détecteur de Fumée Analogique</a>
-  <a href="proj-002.html" class="right"><span class="lbl">Projet suivant →</span>ECG Portable (Acquisition)</a>
+  <a href="proj-009.html"><span class="lbl">← Projet précédent</span>Détecteur de fumée analogique</a>
+  <a href="proj-002.html" class="right"><span class="lbl">Projet suivant →</span>ECG portable</a>
 </div>
 
 <footer>
-  © 2026 Jospen Ngalamou Yinipi — Construit avec passion.
-  <div class="wd-line"><button id="wdt-trigger" class="watchdog-trigger" type="button">[ WARNING: Do not trigger Watchdog ]</button></div>
+  <div class="wrap">
+    <span>© 2026 Jospen Ngalamou Yinipi</span>
+    <a href="../index.html#contact">Me contacter</a>
+    <span class="wd-line"><button id="wdt-trigger" class="watchdog-trigger" type="button">[ ne pas déclencher le watchdog ]</button></span>
+  </div>
 </footer>
 
 <div id="kernel-panic" class="hidden">
@@ -171,6 +265,8 @@ CFSR = 0x00008200   HFSR = 0x40000000
 <button class="back-to-top" aria-label="Retour en haut">↑</button>
 <script src="../main.js" defer></script>
 <script src="../proj-fx.js" defer></script>
+<script src="../immersion.js" defer></script>
+<script type="module" src="../pcb3d.js"></script>
 
 </body>
 </html>

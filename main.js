@@ -1,687 +1,362 @@
+/* Portfolio — Jospen Ngalamou Yinipi
+   Scripts communs à l'accueil et aux pages projet. */
+
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Initialisation des fonctions de base
   initMobileMenu();
   initBackToTop();
-  initScrollspy();
-  initScrollReveal();
-  initContactForm();
-  initPhotoUpload();
-  
-  // 2. Initialisation des animations d'interface
-  initCardTilt();
-  initTerminalTyping(); 
-  initMagneticButtons();
-
-  // 3. Initialisation des Widgets
   initProgressBar();
-  initSystemWidget();
-
-  // 4. Initialisation des Easter Eggs (Spécialités Hardware/Cyber)
+  initScrollspy();
+  initProjectFilter();
+  initThumbs();
+  initContactForm();
   initHexDecrypt();
   initPcbRouter();
-  initWatchdog();
   initGlobe();
+  initWatchdog();
+  initTimelineTrace();
+  initFileProtocolNotice();
 });
 
-// =========================================
-// WIDGETS & MOUVEMENTS
-// =========================================
-
-// ---------- Barre de progression de lecture ----------
-function initProgressBar() {
-  const bar = document.createElement('div');
-  bar.className = 'scroll-progress';
-  document.body.appendChild(bar);
-  
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    bar.style.width = percent + '%';
-  }, { passive: true });
-}
-
-// ---------- Widget Système Flottant (Temps réel) ----------
-function initSystemWidget() {
-  const widget = document.createElement('div');
-  widget.className = 'sys-widget';
-  
-  const statusLine = document.createElement('div');
-  statusLine.innerHTML = `STATUS: <span class="val">ONLINE</span> <span class="signal-bars"><span></span><span></span><span></span><span></span></span>`;
-  
-  const uptimeLine = document.createElement('div');
-  
-  widget.appendChild(statusLine);
-  widget.appendChild(uptimeLine);
-  document.body.appendChild(widget);
-
-  const startTime = Date.now();
-  setInterval(() => {
-    const diff = Math.floor((Date.now() - startTime) / 1000);
-    const m = Math.floor(diff / 60).toString().padStart(2, '0');
-    const s = (diff % 60).toString().padStart(2, '0');
-    uptimeLine.innerHTML = `UPTIME: <span class="val">00:${m}:${s}</span>`;
-  }, 1000);
-}
-
-// ---------- Boutons Magnétiques (Mouvement fluide au survol) ----------
-function initMagneticButtons() {
-  if (window.matchMedia('(pointer: coarse)').matches) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const magnets = document.querySelectorAll('.btn, .navcta');
-  
-  magnets.forEach(btn => {
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
-    });
-    
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = `translate(0px, 0px)`;
-    });
-  });
-}
-
-// ---------- Effet "Machine à écrire" pour le Terminal ----------
-function initTerminalTyping() {
-  const termBody = document.querySelector('.hero-terminal .term-body');
-  if (!termBody) return;
-  
-  const lines = Array.from(termBody.children);
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    lines.forEach((line) => { line.style.display = 'block'; line.style.opacity = '1'; });
-    return;
-  }
-
-  lines.forEach(line => line.style.display = 'none'); 
-  
-  let delay = 600; 
-  
-  lines.forEach((line) => {
-    setTimeout(() => {
-      line.style.display = 'block';
-      line.style.opacity = '0';
-      line.animate(
-        [{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }], 
-        { duration: 250, fill: 'forwards' }
-      );
-    }, delay);
-    
-    delay += line.textContent.includes('[OK]') ? 200 : 900;
-  });
-}
-
-// ---------- Effet tilt sur les cartes projet ----------
-function initCardTilt() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.matchMedia('(pointer: coarse)').matches) return; 
-
-  const cards = document.querySelectorAll('a.ic-card');
-  cards.forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(700px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-}
-
-// ---------- Apparition au scroll (Cascade intelligente) ----------
-function initScrollReveal() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const targets = document.querySelectorAll('section, .proj-header, .proj-body, .contact-box, .ic-card, .skill-block, .tl-item');
-  if (!targets.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    let delayCounter = 0; 
-    
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.add('revealed');
-        }, delayCounter * 120); 
-        
-        delayCounter++;
-        observer.unobserve(entry.target);
-      }
-    });
-    
-    setTimeout(() => { delayCounter = 0; }, 100);
-    
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-  targets.forEach((t) => {
-    t.classList.add('reveal');
-    observer.observe(t);
-  });
-}
-
-// =========================================
-// FONCTIONNALITÉS DE BASE
-// =========================================
-
-// ---------- Photo de profil (upload local) ----------
-function initPhotoUpload() {
-  const input = document.getElementById('photo-input');
-  const preview = document.getElementById('photo-preview');
-  const placeholder = document.getElementById('photo-placeholder');
-  const removeBtn = document.getElementById('photo-remove');
-  if (!input || !preview) return;
-
-  const STORAGE_KEY = 'portfolio_photo_data_url';
-
-  function showPhoto(dataUrl) {
-    preview.src = dataUrl;
-    preview.style.display = 'block';
-    if(placeholder) placeholder.style.display = 'none';
-    if(removeBtn) removeBtn.style.display = 'inline';
-  }
-
-  function clearPhoto() {
-    preview.src = '';
-    preview.style.display = 'none';
-    if(placeholder) placeholder.style.display = 'block';
-    if(removeBtn) removeBtn.style.display = 'none';
-  }
-
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) showPhoto(saved);
-  } catch (err) {}
-
-  input.addEventListener('change', () => {
-    const file = input.files && input.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const dataUrl = reader.result;
-      showPhoto(dataUrl);
-      try { localStorage.setItem(STORAGE_KEY, dataUrl); } catch (err) {}
-    };
-    reader.readAsDataURL(file);
-  });
-
-  if (removeBtn) {
-    removeBtn.addEventListener('click', () => {
-      clearPhoto();
-      try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
-      input.value = '';
-    });
-  }
-}
-
-// ---------- Menu mobile ----------
+/* ---------- Menu mobile ---------- */
 function initMobileMenu() {
   const toggle = document.querySelector('.menu-toggle');
   const panel = document.querySelector('.mobile-menu');
   if (!toggle || !panel) return;
-
-  toggle.addEventListener('click', () => {
-    const isOpen = panel.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  panel.querySelectorAll('a').forEach((a) => {
-    a.addEventListener('click', () => {
-      panel.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    });
-  });
+  const setOpen = (open) => {
+    panel.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  };
+  toggle.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+  panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 }
 
-// ---------- Bouton retour en haut ----------
+/* ---------- Retour en haut ---------- */
 function initBackToTop() {
   const btn = document.querySelector('.back-to-top');
   if (!btn) return;
-
-  window.addEventListener('scroll', () => {
-    btn.classList.toggle('visible', window.scrollY > 480);
-  }, { passive: true });
-
-  btn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  window.addEventListener('scroll', () => btn.classList.toggle('visible', window.scrollY > 600), { passive: true });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }));
 }
 
-// ---------- Scrollspy (lien de nav actif) ----------
+/* ---------- Barre de progression de lecture ---------- */
+function initProgressBar() {
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+/* ---------- Lien de navigation actif ---------- */
 function initScrollspy() {
-  const allLinks = document.querySelectorAll('nav.links a[href*="#"], .mobile-menu a[href*="#"]');
-  if (!allLinks.length) return;
-
-  const bySection = {};
-  allLinks.forEach((a) => {
-    const id = a.getAttribute('href').split('#')[1];
-    const el = id ? document.getElementById(id) : null;
-    if (el) {
-      bySection[id] = bySection[id] || [];
-      bySection[id].push(a);
-    }
+  const links = document.querySelectorAll('nav.links a[href^="#"]');
+  if (!links.length) return;
+  const map = new Map();
+  links.forEach((a) => {
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) map.set(el, a);
   });
-
-  const sectionIds = Object.keys(bySection);
-  if (!sectionIds.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
+  const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        allLinks.forEach((l) => l.classList.remove('active'));
-        (bySection[entry.target.id] || []).forEach((l) => l.classList.add('active'));
-      }
+      if (!entry.isIntersecting) return;
+      links.forEach((l) => l.classList.remove('active'));
+      const a = map.get(entry.target);
+      if (a) a.classList.add('active');
     });
-  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
-
-  sectionIds.forEach((id) => observer.observe(document.getElementById(id)));
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  map.forEach((_, el) => io.observe(el));
 }
 
-// ---------- Formulaire de contact en AJAX ----------
+/* ---------- Filtre des projets ---------- */
+function initProjectFilter() {
+  const btns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('a.ic-card[data-cat]');
+  if (!btns.length || !cards.length) return;
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    btns.forEach((x) => {
+      const on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', String(on));
+    });
+    cards.forEach((c) => {
+      const show = f === 'all' || c.dataset.cat.split(' ').includes(f);
+      c.classList.toggle('is-hidden', !show);
+    });
+  }));
+}
+
+/* ---------- Vignettes : repli propre si un média manque ---------- */
+function initThumbs() {
+  document.querySelectorAll('.thumb img, .thumb video').forEach((m) => {
+    const fail = () => m.closest('.thumb').classList.add('broken');
+    m.addEventListener('error', fail);
+    if (m.tagName === 'IMG' && m.complete && m.naturalWidth === 0 && m.getAttribute('src')) fail();
+  });
+}
+
+/* ---------- Formulaire de contact (Formspree, AJAX) ---------- */
 function initContactForm() {
   const form = document.querySelector('.contact-form');
   if (!form) return;
-
   let status = form.querySelector('.form-status');
   if (!status) {
     status = document.createElement('p');
     status.className = 'form-status';
     form.appendChild(status);
   }
-
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-
-    if (form.action.includes('VOTRE_ID_FORMSPREE')) {
-      status.textContent = "Le formulaire n'est pas encore connecté — remplace VOTRE_ID_FORMSPREE.";
-      status.className = 'form-status error';
-      return;
-    }
-
     const btn = form.querySelector('button[type="submit"]');
-    const originalText = btn.textContent;
+    const label = btn.textContent;
     btn.disabled = true;
-    btn.textContent = 'Envoi en cours...';
+    btn.textContent = 'Envoi en cours…';
     status.textContent = '';
     status.className = 'form-status';
-
     try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-      });
-
-      if (res.ok) {
-        status.textContent = 'Message envoyé — merci, je reviens vers toi rapidement !';
-        status.className = 'form-status success';
-        form.reset();
-      } else {
-        status.textContent = 'Une erreur est survenue.';
-        status.className = 'form-status error';
-      }
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(String(res.status));
+      status.textContent = 'Message envoyé. Je vous réponds sous 48 h.';
+      status.classList.add('success');
+      form.reset();
     } catch (err) {
-      status.textContent = 'Erreur réseau.';
-      status.className = 'form-status error';
+      status.textContent = "Le message n'est pas parti. Vérifiez votre connexion ou écrivez directement à l'adresse e-mail indiquée.";
+      status.classList.add('error');
     } finally {
       btn.disabled = false;
-      btn.textContent = originalText;
+      btn.textContent = label;
     }
   });
 }
 
-
-// =========================================
-// EASTER EGGS & EFFETS SPECIAUX
-// =========================================
-
-// ---------- 1. Effet Reverse Engineering (Décryptage Hex/ASCII) ----------
+/* ---------- Titres « décryptés » à leur apparition ---------- */
 function initHexDecrypt() {
   const titles = document.querySelectorAll('h2.sec-title');
-  if (!titles.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const chars = "0123456789ABCDEF!@#$%^&*";
-  
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && !entry.target.dataset.decrypted) {
-        entry.target.dataset.decrypted = "true"; // Empêche de relancer l'animation
-        
-        const el = entry.target;
-        const originalText = el.innerText;
-        let iteration = 0;
-        
-        const interval = setInterval(() => {
-          el.innerText = originalText.split('').map((letter, index) => {
-            if (index < iteration) {
-              return originalText[index];
-            }
-            return chars[Math.floor(Math.random() * chars.length)];
-          }).join('');
-          
-          if (iteration >= originalText.length) {
-            clearInterval(interval);
-          }
-          iteration += 1 / 3; // Vitesse de décryptage
-        }, 30);
-      }
+  if (!titles.length || REDUCED) return;
+  const chars = '0123456789ABCDEF';
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const el = entry.target;
+      if (!entry.isIntersecting || el.dataset.decrypted) return;
+      el.dataset.decrypted = '1';
+      const text = el.textContent;
+      el.setAttribute('aria-label', text);
+      // On fige la largeur pour éviter que la mise en page tressaute
+      el.style.minWidth = el.getBoundingClientRect().width + 'px';
+      let i = 0;
+      const timer = setInterval(() => {
+        el.textContent = text.split('').map((c, k) => (k < i || c === ' ') ? c : chars[(Math.random() * chars.length) | 0]).join('');
+        if (i >= text.length) { clearInterval(timer); el.textContent = text; el.style.minWidth = ''; }
+        i += 0.5;
+      }, 28);
     });
-  }, { threshold: 0.5, rootMargin: '0px 0px -50px 0px' });
-
-  titles.forEach(t => observer.observe(t));
+  }, { threshold: 0.6 });
+  titles.forEach((t) => io.observe(t));
 }
 
-// ---------- 2. Auto-Routeur PCB Dynamique (Canvas) ----------
+/* ---------- Auto-routeur PCB en arrière-plan (accueil, grand écran) ---------- */
 function initPcbRouter() {
   const canvas = document.getElementById('pcb-canvas');
-  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(pointer: coarse)').matches) return;
-  if (window.innerWidth < 860) return; // trop coûteux sur petit écran
-  
+  if (!canvas || REDUCED || window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 900) return;
   const ctx = canvas.getContext('2d');
-  let width, height;
-  let pageVisible = true;
-  document.addEventListener('visibilitychange', () => { pageVisible = !document.hidden; });
-  
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  }
+  let w = 0, h = 0, visible = !document.hidden;
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+  const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
   window.addEventListener('resize', resize);
   resize();
 
-  const traces = [];
-  const maxTraces = 6; // Nombre de pistes simultanées
-  let mouseX = width / 2;
-  let mouseY = height / 2;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
-
+  const color = '#c98a4b';
   class Trace {
-    constructor() {
-      this.reset();
-    }
+    constructor() { this.reset(); }
     reset() {
-      this.x = Math.random() < 0.5 ? (Math.random() < 0.5 ? 0 : width) : Math.random() * width;
-      this.y = this.x === 0 || this.x === width ? Math.random() * height : (Math.random() < 0.5 ? 0 : height);
-      this.history = [{x: this.x, y: this.y}];
-      this.length = 0;
-      this.maxLength = Math.random() * 200 + 100;
-      this.speed = 4;
-      this.direction = Math.floor(Math.random() * 8); // 8 directions (0, 45, 90... degrés)
+      const edge = (Math.random() * 4) | 0;
+      this.x = edge === 0 ? 0 : edge === 1 ? w : Math.random() * w;
+      this.y = edge === 2 ? 0 : edge === 3 ? h : Math.random() * h;
+      this.pts = [{ x: this.x, y: this.y }];
+      this.len = 0;
+      this.max = 160 + Math.random() * 260;
+      this.dir = (Math.random() * 8) | 0;
       this.dead = false;
-      this.viaSize = 0;
-      
-      // Récupère la couleur dynamique selon le thème
-      const colorRaw = getComputedStyle(document.body).getPropertyValue('--copper-bright').trim() || '#e0b872';
-      this.color = colorRaw;
+      this.via = 0;
+      this.fade = 1;
     }
-
-    update() {
+    step() {
       if (this.dead) return;
-
-      // Choix de la direction (angles de 45° pour simuler KiCad/Altium)
-      if (Math.random() < 0.05) {
-        // Tendance à aller vers la souris
-        const angleToMouse = Math.atan2(mouseY - this.y, mouseX - this.x);
-        let dir = Math.round((angleToMouse * 4) / Math.PI);
-        if (dir < 0) dir += 8;
-        this.direction = dir;
-      } else if (Math.random() < 0.1) {
-        // Changement de direction aléatoire (45 ou 90 deg)
-        this.direction = (this.direction + (Math.random() < 0.5 ? 1 : -1) + 8) % 8;
-      }
-
-      const rad = (this.direction * Math.PI) / 4;
-      this.x += Math.cos(rad) * this.speed;
-      this.y += Math.sin(rad) * this.speed;
-
-      this.history.push({x: this.x, y: this.y});
-      if (this.history.length > 50) this.history.shift(); // Longueur de la traîne
-
-      this.length += this.speed;
-      
-      if (this.length > this.maxLength || this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
-        this.dead = true;
-      }
+      if (Math.random() < 0.06) this.dir = (this.dir + (Math.random() < 0.5 ? 1 : 7)) % 8; // virages à 45°
+      const a = (this.dir * Math.PI) / 4;
+      this.x += Math.cos(a) * 3; this.y += Math.sin(a) * 3;
+      this.len += 3;
+      this.pts.push({ x: this.x, y: this.y });
+      if (this.len > this.max || this.x < 0 || this.x > w || this.y < 0 || this.y > h) this.dead = true;
     }
-
     draw() {
-      if (this.history.length < 2) return;
-      
+      if (this.pts.length < 2) return;
+      ctx.globalAlpha = 0.32 * this.fade;
+      ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(this.history[0].x, this.history[0].y);
-      for (let i = 1; i < this.history.length; i++) {
-        ctx.lineTo(this.history[i].x, this.history[i].y);
-      }
-      
-      // Dégradé pour l'effet de traîne lumineuse
-      ctx.strokeStyle = this.color;
-      ctx.lineWidth = 1.5;
-      ctx.lineJoin = 'round';
-      ctx.lineCap = 'round';
-      ctx.globalAlpha = this.dead ? 0.2 : 0.8;
+      ctx.moveTo(this.pts[0].x, this.pts[0].y);
+      for (let i = 1; i < this.pts.length; i++) ctx.lineTo(this.pts[i].x, this.pts[i].y);
       ctx.stroke();
-
-      // Dessine un VIA (pastille) à la fin quand la piste meurt
-      if (this.dead && this.viaSize < 4) {
-        this.viaSize += 0.5;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.viaSize, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.fill();
-        ctx.strokeStyle = '#000';
-        ctx.lineWidth = 1;
-        ctx.stroke();
+      if (this.dead) {
+        if (this.via < 3.5) this.via += 0.35;
+        ctx.beginPath(); ctx.arc(this.x, this.y, this.via, 0, Math.PI * 2);
+        ctx.fillStyle = color; ctx.fill();
+        this.fade -= 0.004;
+        if (this.fade <= 0) this.reset();
       }
     }
   }
-
-  for (let i = 0; i < maxTraces; i++) {
-    setTimeout(() => traces.push(new Trace()), i * 1000);
-  }
-
-  function animate() {
-    if (!pageVisible) { requestAnimationFrame(animate); return; }
-    ctx.clearRect(0, 0, width, height);
-    
-    traces.forEach(trace => {
-      trace.update();
-      trace.draw();
-      if (trace.dead && trace.viaSize >= 4 && Math.random() < 0.01) {
-        trace.reset();
-      }
-    });
-    requestAnimationFrame(animate);
-  }
-  animate();
+  const traces = [];
+  for (let i = 0; i < 5; i++) setTimeout(() => traces.push(new Trace()), i * 1400);
+  // Le routeur ne travaille que lorsque le haut de page est visible, à 30 images/s
+  const hero = document.querySelector('.hero');
+  let heroOn = true, running = false, last = 0;
+  const loop = (now) => {
+    if (!visible || !heroOn) { running = false; return; }
+    requestAnimationFrame(loop);
+    if (now - last < 33) return;
+    last = now;
+    ctx.clearRect(0, 0, w, h);
+    traces.forEach((t) => { t.step(); t.draw(); });
+    ctx.globalAlpha = 1;
+  };
+  const start = () => { if (!running && visible && heroOn) { running = true; requestAnimationFrame(loop); } };
+  document.addEventListener('visibilitychange', start);
+  if (hero) new IntersectionObserver((e) => { heroOn = e[e.length - 1].isIntersecting; canvas.style.opacity = heroOn ? '' : '0'; start(); }).observe(hero);
+  start();
 }
 
-// ---------- 4. Globe terrestre filaire — parcours international ----------
+/* ---------- Globe filaire : Douala → Lille ---------- */
 function initGlobe() {
   const canvas = document.getElementById('globe-canvas');
   if (!canvas) return;
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ctx = canvas.getContext('2d');
   let size = 0, R = 0, cx = 0, cy = 0;
-
-  function resize() {
+  const resize = () => {
     const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    size = rect.width;
+    size = rect.width || 320;
     canvas.width = size * dpr; canvas.height = size * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    R = size * 0.42;
-    cx = size / 2; cy = size / 2;
-  }
+    R = size * 0.42; cx = size / 2; cy = size / 2;
+  };
   resize();
   window.addEventListener('resize', resize);
 
-  function getCss(varName) {
-    return getComputedStyle(document.body).getPropertyValue(varName).trim();
-  }
-
   const cities = [
-    { name: 'Douala', lat: 4.05, lon: 9.70, color: '#f5a623' },
-    { name: 'Lille', lat: 50.63, lon: 3.06, color: getCss('--copper-bright') || '#e0b872' },
+    { lat: 4.05, lon: 9.70, color: '#f2a65a' },   // Douala
+    { lat: 50.63, lon: 3.06, color: '#e6b36e' },  // Lille
   ];
-
-  function project(lat, lon, rotationDeg) {
-    const phi = (lat * Math.PI) / 180;
-    const lambda = ((lon + rotationDeg) * Math.PI) / 180;
-    const x = Math.cos(phi) * Math.sin(lambda);
-    const y = Math.sin(phi);
-    const z = Math.cos(phi) * Math.cos(lambda);
+  const project = (lat, lon, rot) => {
+    const phi = (lat * Math.PI) / 180, lam = ((lon + rot) * Math.PI) / 180;
+    const x = Math.cos(phi) * Math.sin(lam), y = Math.sin(phi), z = Math.cos(phi) * Math.cos(lam);
     return { sx: cx + x * R, sy: cy - y * R, z };
-  }
+  };
 
-  function drawGlobe(rotationDeg) {
+  function draw(rot, t) {
     ctx.clearRect(0, 0, size, size);
+    const g = ctx.createRadialGradient(cx - R * .35, cy - R * .35, R * .1, cx, cy, R);
+    g.addColorStop(0, 'rgba(236,231,218,.09)'); g.addColorStop(1, 'rgba(236,231,218,0)');
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = 'rgba(236,231,218,.24)'; ctx.lineWidth = 1; ctx.stroke();
 
-    const grad = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.35, R * 0.1, cx, cy, R);
-    grad.addColorStop(0, 'rgba(233,230,218,.10)');
-    grad.addColorStop(0.6, 'rgba(233,230,218,.03)');
-    grad.addColorStop(1, 'rgba(233,230,218,0)');
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.fillStyle = grad;
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(233,230,218,.22)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    ctx.strokeStyle = 'rgba(233,230,218,.14)';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(236,231,218,.11)';
     for (let i = 0; i < 6; i++) {
-      const lon = i * 30 + rotationDeg;
-      const rad = (lon * Math.PI) / 180;
-      const rx = Math.abs(Math.sin(rad)) * R;
+      const rx = Math.abs(Math.sin(((i * 30 + rot) * Math.PI) / 180)) * R;
       if (rx < 1) continue;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, R, 0, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx, R, 0, 0, Math.PI * 2); ctx.stroke();
     }
-
-    ctx.strokeStyle = 'rgba(233,230,218,.10)';
     for (let lat = -60; lat <= 60; lat += 30) {
-      const phi = (lat * Math.PI) / 180;
-      const ry = Math.sin(phi) * R;
-      const rw = Math.cos(phi) * R;
-      ctx.beginPath();
-      ctx.moveTo(cx - rw, cy - ry);
-      ctx.lineTo(cx + rw, cy - ry);
-      ctx.stroke();
+      const phi = (lat * Math.PI) / 180, ry = Math.sin(phi) * R, rw = Math.cos(phi) * R;
+      ctx.beginPath(); ctx.moveTo(cx - rw, cy - ry); ctx.lineTo(cx + rw, cy - ry); ctx.stroke();
     }
 
-    const pts = cities.map((c) => ({ ...c, ...project(c.lat, c.lon, rotationDeg) }));
-
-    const [a, b] = pts;
+    const [a, b] = cities.map((c) => ({ ...c, ...project(c.lat, c.lon, rot) }));
     if (a.z > 0 && b.z > 0) {
-      const midX = (a.sx + b.sx) / 2;
-      const midY = (a.sy + b.sy) / 2 - R * 0.28;
-      const opacity = Math.min(a.z, b.z) * 0.8;
-      ctx.beginPath();
-      ctx.moveTo(a.sx, a.sy);
-      ctx.quadraticCurveTo(midX, midY, b.sx, b.sy);
-      ctx.strokeStyle = `rgba(224,184,114,${opacity.toFixed(2)})`;
-      ctx.lineWidth = 1.4;
-      ctx.setLineDash([3, 4]);
-      ctx.stroke();
-      ctx.setLineDash([]);
+      const mx = (a.sx + b.sx) / 2 + R * 0.22, my = (a.sy + b.sy) / 2;
+      const op = Math.min(a.z, b.z);
+      ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.quadraticCurveTo(mx, my, b.sx, b.sy);
+      ctx.strokeStyle = `rgba(230,179,110,${(op * .85).toFixed(2)})`; ctx.lineWidth = 1.4;
+      ctx.setLineDash([3, 4]); ctx.stroke(); ctx.setLineDash([]);
+      // un paquet voyage le long de la liaison
+      const k = (t / 2600) % 1, u = 1 - k;
+      const px = u * u * a.sx + 2 * u * k * mx + k * k * b.sx, py = u * u * a.sy + 2 * u * k * my + k * k * b.sy;
+      ctx.beginPath(); ctx.arc(px, py, 2.4, 0, Math.PI * 2); ctx.fillStyle = `rgba(236,231,218,${op.toFixed(2)})`; ctx.fill();
     }
-
-    pts.forEach((p) => {
-      if (p.z < -0.15) return;
-      const alpha = Math.max(0.15, Math.min(1, p.z + 0.5));
-      ctx.beginPath();
-      ctx.arc(p.sx, p.sy, 4, 0, Math.PI * 2);
-      ctx.fillStyle = p.color;
-      ctx.globalAlpha = alpha;
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(p.sx, p.sy, 7, 0, Math.PI * 2);
-      ctx.strokeStyle = p.color;
-      ctx.lineWidth = 1;
-      ctx.globalAlpha = alpha * 0.5;
-      ctx.stroke();
+    [a, b].forEach((p) => {
+      if (p.z < -0.1) return;
+      const al = Math.max(.15, Math.min(1, p.z + .5));
+      ctx.globalAlpha = al;
+      ctx.beginPath(); ctx.arc(p.sx, p.sy, 4, 0, Math.PI * 2); ctx.fillStyle = p.color; ctx.fill();
+      ctx.globalAlpha = al * .45;
+      ctx.beginPath(); ctx.arc(p.sx, p.sy, 8, 0, Math.PI * 2); ctx.strokeStyle = p.color; ctx.stroke();
       ctx.globalAlpha = 1;
     });
   }
 
-  if (reduceMotion) {
-    drawGlobe(-15);
-    return;
-  }
-
-  let rotation = -15;
-  let visible = true;
-  document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
-
-  function frame() {
-    if (visible) {
-      rotation += 0.12;
-      drawGlobe(rotation);
-    }
+  if (REDUCED) { draw(-6, 1300); return; }
+  draw(-6, 1300);
+  let visible = !document.hidden, onScreen = false, running = false;
+  const frame = (t) => {
+    if (!visible || !onScreen) { running = false; return; }
+    // balancement lent autour de l'axe Afrique–Europe, sans saut
+    draw(-6 + 50 * Math.sin(t / 9000), t);
     requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
+  };
+  const start = () => { if (!running && visible && onScreen) { running = true; requestAnimationFrame(frame); } };
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; start(); });
+  new IntersectionObserver((e) => { onScreen = e[e.length - 1].isIntersecting; start(); }).observe(canvas);
 }
 
-// ---------- 3. L'Easter Egg "Kernel Panic / Watchdog" ----------
+/* ---------- Easter egg : watchdog / kernel panic ---------- */
 function initWatchdog() {
   const btn = document.getElementById('wdt-trigger');
-  const panicScreen = document.getElementById('kernel-panic');
-  const actionText = document.getElementById('panic-action');
-  
-  if (!btn || !panicScreen) return;
-
+  const screen = document.getElementById('kernel-panic');
+  const action = document.getElementById('panic-action');
+  if (!btn || !screen) return;
   btn.addEventListener('click', () => {
-    // Affiche l'écran noir de crash
-    panicScreen.classList.remove('hidden');
-    // Bloque le défilement de la page
+    screen.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-    
-    // Séquence temporelle du Watchdog
-    setTimeout(() => {
-      actionText.textContent = "[ Watchdog Timer expired. Attempting hardware reset... ]";
-      actionText.style.color = "#38bdf8"; // Passe au bleu/cyan
-    }, 2500);
-
-    setTimeout(() => {
-      actionText.textContent = "[ Rebooting System... ]";
-      actionText.style.color = "#8fd6a8"; // Passe au vert
-      
-      // On efface la mémoire session pour FORCER le bootloader à se relancer
-      sessionStorage.removeItem('portfolio_booted');
-    }, 4000);
-
-    setTimeout(() => {
-      // Recharge la page
-      window.location.reload();
-    }, 5000);
+    setTimeout(() => { action.textContent = '[ Watchdog timer expired. Hardware reset… ]'; action.style.color = '#6cc6ee'; }, 2500);
+    setTimeout(() => { action.textContent = '[ Rebooting… ]'; action.style.color = '#7fd3a1'; }, 4000);
+    setTimeout(() => window.location.reload(), 5000);
   });
 }
 
-// ---------- Filtre des projets par domaine de compétence ----------
-document.addEventListener('DOMContentLoaded', () => {
-  const btns = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('a.ic-card[data-cat]');
-  if (!btns.length || !cards.length) return;
-  btns.forEach((b) => b.addEventListener('click', () => {
-    const f = b.dataset.filter;
-    btns.forEach((x) => x.classList.toggle('on', x === b));
-    cards.forEach((c) => {
-      const show = f === 'all' || c.dataset.cat.split(' ').includes(f);
-      c.classList.toggle('is-hidden', !show);
-      if (show) { c.classList.add('revealed'); }
-    });
-  }));
-});
+/* ---------- Frise du parcours : la piste de cuivre se trace au fil de la lecture ---------- */
+function initTimelineTrace() {
+  const tl = document.querySelector('.timeline');
+  if (!tl) return;
+  const items = [...tl.querySelectorAll('.tl-item')];
+  if (REDUCED) { tl.style.setProperty('--trace', 1); items.forEach((i) => i.classList.add('lit')); return; }
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight, r = tl.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (vh * 0.62 - r.top) / r.height));
+    tl.style.setProperty('--trace', p.toFixed(4));
+    items.forEach((it) => it.classList.toggle('lit', it.getBoundingClientRect().top + 34 < vh * 0.62));
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
+/* ---------- Ouverture en fichier local : la 3D ne peut pas se charger, on le dit clairement ---------- */
+function initFileProtocolNotice() {
+  if (location.protocol !== 'file:') return;
+  document.querySelectorAll('[data-pcb-scene], [data-pcb-viewer]').forEach((el) => {
+    el.classList.add('no-webgl');
+    const s = el.querySelector('.pv-status');
+    if (s) { s.hidden = false; s.textContent = "La 3D ne peut pas s'afficher quand la page est ouverte comme un fichier local (adresse en file://). Ouvrez le site en ligne, ou lancez un petit serveur dans le dossier du site : python3 -m http.server, puis http://localhost:8000."; }
+  });
+}

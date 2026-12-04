@@ -3,53 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Détecteur de Fumée Analogique — Jospen Ngalamou Yinipi</title>
+<title>Détecteur de fumée analogique — Jospen Ngalamou Yinipi</title>
 <meta name="description" content="Chaîne d'instrumentation 100 % analogique pour la détection de fumée : barrière infrarouge, trigger de Schmitt, monostable, astable 800 Hz et filtre actif d'ordre 3.">
-<meta property="og:title" content="Détecteur de Fumée Analogique — Jospen Ngalamou Yinipi">
+<meta property="og:title" content="Détecteur de fumée analogique — Jospen Ngalamou Yinipi">
 <meta property="og:description" content="Chaîne d'instrumentation 100 % analogique pour la détection de fumée : barrière infrarouge, trigger de Schmitt, monostable, astable 800 Hz et filtre actif d'ordre 3.">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230b2b22'/%3E%3Crect x='7' y='7' width='10' height='10' stroke='%23e0b872' stroke-width='1.6' fill='none'/%3E%3Cpath d='M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5' stroke='%23e0b872' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='3' fill='%230c1f19'/%3E%3Crect x='7' y='7' width='10' height='10' stroke='%23e6b36e' stroke-width='1.6' fill='none'/%3E%3Cpath d='M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5' stroke='%23e6b36e' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c1f19">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<script>addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt')});</script>
 </head>
 <body data-theme="electronics" data-page="smoke">
 
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="topnav">
   <div class="topnav-inner">
-    <a href="../index.html" class="mark">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <rect x="7" y="7" width="10" height="10" stroke="#e0b872" stroke-width="1.6"/>
-        <path d="M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5" stroke="#e0b872" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      JOSPEN N.
+    <a href="../index.html" class="mark" aria-label="Jospen Ngalamou Yinipi, accueil">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" stroke="#e6b36e" stroke-width="1.6"/><path d="M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5" stroke="#e6b36e" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Jospen Ngalamou
     </a>
-    <nav class="links">
-      <a href="../index.html#about">À propos</a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="../index.html#about">Profil</a>
       <a href="../index.html#skills">Compétences</a>
       <a href="../index.html#projects">Projets</a>
       <a href="../index.html#experience">Parcours</a>
+      <a href="../index.html#contact">Contact</a>
     </nav>
-    <a href="../index.html#contact" class="navcta">Me contacter</a>
-    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+    <a href="../main.pdf" class="navcta" target="_blank" rel="noopener">CV (PDF)</a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
     </button>
   </div>
-  <nav class="mobile-menu">
-    <a href="../index.html#about">À propos</a>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation mobile">
+    <a href="../index.html#about">Profil</a>
     <a href="../index.html#skills">Compétences</a>
     <a href="../index.html#projects">Projets</a>
     <a href="../index.html#experience">Parcours</a>
     <a href="../index.html#contact">Contact</a>
+    <a href="../main.pdf" target="_blank" rel="noopener">CV (PDF)</a>
   </nav>
 </header>
 
-<div class="proj-header" data-mark="09">
+<div class="proj-header" id="contenu" data-mark="09">
   <div class="wrap">
-    <a href="../index.html#projects" class="back">← Retour aux projets</a>
+    <a href="../index.html#projects" class="back">← Tous les projets</a>
     <div class="ic-partno">PROJ-009</div>
-    <h1>Détecteur de Fumée Analogique</h1>
+    <h1 style="view-transition-name:vt-009">Détecteur de fumée analogique</h1>
 
     <div class="proj-tags">
       <span class="proj-tag">LTspice</span>
@@ -58,8 +61,8 @@
       <span class="proj-tag">KiCad</span>
     </div>
     <p class="tagline">Conception, simulation et réalisation d'une chaîne d'instrumentation 100 % analogique : de la barrière infrarouge à la génération d'une onde sonore pure.</p>
-    <div style="margin-top: 20px;">
-      <a href="../docs/Rapport_final_conception.pdf" target="_blank" rel="noopener" class="btn btn-ghost" style="font-size: 12.5px; padding: 10px 18px;">📄 Consulter le rapport d'intégration (87 pages PDF)</a>
+    <div style="margin-top: 22px;">
+      <a href="../docs/Rapport_final_conception.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Consulter le rapport d'intégration (87 pages PDF)</a>
     </div>
   </div>
 </div>
@@ -85,7 +88,7 @@
             <circle class="smoke" cx="190" cy="66" r="16"/><circle class="smoke" cx="214" cy="80" r="12"/><circle class="smoke" cx="236" cy="62" r="14"/><circle class="smoke" cx="205" cy="52" r="10"/>
             <text x="220" y="150">barrière optique (SFH 4550 / L-93DP3C)</text>
           </svg>
-          <div class="sig-btns" style="justify-content:center"><button class="sig-btn" id="smoke-btn">💨 Simuler de la fumée</button><button class="sig-btn" id="tone-btn">🔊 Écouter la tonalité 800 Hz</button></div>
+          <div class="sig-btns" style="justify-content:center"><button class="sig-btn" id="smoke-btn">Simuler de la fumée</button><button class="sig-btn" id="tone-btn">Écouter la tonalité 800 Hz</button></div>
         </div>
         <div class="leds">
           <div class="led-row"><span class="led" id="led-schmitt"></span>Trigger de Schmitt<em>anti-bruit</em></div>
@@ -134,7 +137,7 @@
 
   <aside class="proj-side">
     <div class="side-box">
-      <h3>// Fiche technique</h3>
+      <h3>Fiche technique</h3>
       <table>
         <tr><td class="k">Documentation</td><td><a href="../docs/Rapport_final_conception.pdf" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:underline;">Rapport PDF (87 p.) ↗</a></td></tr>
         <tr><td class="k">Simulation</td><td>LTspice</td></tr>
@@ -148,13 +151,16 @@
 </div>
 
 <div class="prevnext">
-  <a href="proj-008.html"><span class="lbl">← Projet précédent</span>Pico-ordinateur ATmega32U4</a>
+  <a href="proj-008.html"><span class="lbl">← Projet précédent</span>Pico-ordinateur modulaire</a>
   <a href="proj-001.html" class="right"><span class="lbl">Projet suivant →</span>HaptiPointer Studio</a>
 </div>
 
 <footer>
-  © 2026 Jospen Ngalamou Yinipi — Construit avec passion.
-  <div class="wd-line"><button id="wdt-trigger" class="watchdog-trigger" type="button">[ WARNING: Do not trigger Watchdog ]</button></div>
+  <div class="wrap">
+    <span>© 2026 Jospen Ngalamou Yinipi</span>
+    <a href="../index.html#contact">Me contacter</a>
+    <span class="wd-line"><button id="wdt-trigger" class="watchdog-trigger" type="button">[ ne pas déclencher le watchdog ]</button></span>
+  </div>
 </footer>
 
 <div id="kernel-panic" class="hidden">
@@ -176,6 +182,7 @@ CFSR = 0x00008200   HFSR = 0x40000000
 <button class="back-to-top" aria-label="Retour en haut">↑</button>
 <script src="../main.js" defer></script>
 <script src="../proj-fx.js" defer></script>
+<script src="../immersion.js" defer></script>
 
 </body>
 </html>

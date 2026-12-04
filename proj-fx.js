@@ -19,7 +19,17 @@ document.addEventListener('DOMContentLoaded', () => {
 /* Évite de consommer du CPU quand l'élément est hors écran */
 function whenVisible(el, onChange) {
   if (!('IntersectionObserver' in window)) { onChange(true); return; }
-  new IntersectionObserver((e) => onChange(e[0].isIntersecting), { threshold: 0.1 }).observe(el);
+  new IntersectionObserver((e) => onChange(e[e.length - 1].isIntersecting), { threshold: 0.1 }).observe(el);
+}
+
+/* Boucle d'animation qui s'arrête entièrement hors écran ou onglet caché, et repart à leur retour */
+function visibleLoop(el, frame) {
+  let on = !document.hidden, seen = true, pending = false;
+  const tick = (now) => { pending = false; if (on && seen) frame(now); };
+  const next = () => { if (!pending && on && seen) { pending = true; requestAnimationFrame(tick); } };
+  whenVisible(el, (v) => { seen = v; next(); });
+  document.addEventListener('visibilitychange', () => { on = !document.hidden; next(); });
+  return next;
 }
 
 /* ---------- 004 · Radar à balayage ---------- */
@@ -86,11 +96,11 @@ function initRadar() {
       readout.innerHTML = `ANGLE <b>${String(Math.round(angle)).padStart(3, '0')}°</b> · ÉCHOS <b>${targets.filter((x) => x.life > 0.05).length}</b> · PLUS PROCHE <b>${nearest ? Math.round(nearest * 150) + ' cm' : '—'}</b>`;
     }
     ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 7); ctx.fill();
-    if (!REDUCE) requestAnimationFrame(frame);
+    if (!REDUCE) next();
   }
   if (REDUCE) { angle = 100; targets.forEach((t) => (t.life = 0.8)); frame(performance.now()); return; }
-  whenVisible(c, (v) => { running = v; });
-  requestAnimationFrame(frame);
+  const next = visibleLoop(c, frame);
+  next();
 }
 
 /* ---------- 003 · Pilotage gestuel ---------- */
@@ -135,10 +145,11 @@ function initGesture() {
       const cmd = p === 0 && r === 0 ? 'ARRÊT (zone morte)' : `${p > 0 ? 'AVANT' : p < 0 ? 'ARRIÈRE' : ''} ${r > 0 ? 'DROITE' : r < 0 ? 'GAUCHE' : ''}`.trim();
       out.innerHTML = `PITCH <b>${pitch >= 0 ? '+' : ''}${pitch.toFixed(0)}°</b> · ROLL <b>${roll >= 0 ? '+' : ''}${roll.toFixed(0)}°</b> → <b>${cmd}</b>`;
     }
-    requestAnimationFrame(loop);
+    next();
   }
   car.style.left = '50%'; car.style.top = '50%';
-  requestAnimationFrame(loop);
+  const next = visibleLoop(arena, loop);
+  next();
 }
 
 /* ---------- 005 · Mini Space Invaders jouable ---------- */
@@ -194,7 +205,7 @@ function initInvaders() {
     if (state === 'idle') { text('SPACE INVADERS', 130, 26, accent); text('[ CLIQUE POUR JOUER ]', 175, 15, '#f5a623'); text('← →  déplacer · ESPACE  tirer', 215, 12, '#a9c2b4'); }
     if (state === 'win') { text('GRILLE NETTOYÉE !', 150, 24, '#4ade80'); text('clique pour rejouer', 185, 13, '#a9c2b4'); }
     if (state === 'over') { text('GAME OVER', 150, 26, '#f87171'); text('clique pour rejouer', 185, 13, '#a9c2b4'); }
-    requestAnimationFrame(frame);
+    next();
   }
   c.tabIndex = 0;
   c.addEventListener('click', () => { c.focus(); if (state !== 'play') reset(); });
@@ -207,8 +218,8 @@ function initInvaders() {
     ['pointerdown'].forEach((ev) => b.addEventListener(ev, (e) => { e.preventDefault(); keys[k] = true; if (state !== 'play') reset(); }));
     ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => (keys[k] = false)));
   });
-  whenVisible(c, (v) => { visible = v; });
-  requestAnimationFrame(frame);
+  const next = visibleLoop(c, frame);
+  next();
 }
 
 /* ---------- 006 · Bascule solaire / secteur ---------- */

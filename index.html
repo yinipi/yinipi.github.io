@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jospen Ngalamou | Élève-Ingénieur Systèmes Embarqués & Cyber</title>
-<meta name="description" content="Recherche de stage (4 mois min) dès avril 2027 : conception de cartes, développement firmware C/C++ et cybersécurité.">
+<title>Jospen Ngalamou Yinipi — Élève-ingénieur systèmes embarqués</title>
+<meta name="description" content="Élève-ingénieur systèmes embarqués à Polytech Lille. Conception de cartes sous KiCad, firmware C, réseaux et sécurité matérielle. Stage de 4 mois recherché à partir d'avril 2027.">
+<meta name="theme-color" content="#0c1f19">
 
-<!-- Balises Open Graph optimisées (WhatsApp, LinkedIn, Twitter) -->
-<meta property="og:title" content="Jospen Ngalamou — Élève-Ingénieur Systèmes Embarqués">
-<meta property="og:description" content="Recherche de stage (4 mois min) dès avril 2027 : conception PCB, firmware et cybersécurité.">
+<meta property="og:title" content="Jospen Ngalamou Yinipi — Élève-ingénieur systèmes embarqués">
+<meta property="og:description" content="Conception de cartes, firmware C et sécurité matérielle. Stage de 4 mois recherché à partir d'avril 2027.">
 <meta property="og:image" content="https://yinipi.github.io/img/back_image.png">
 <meta property="og:image:secure_url" content="https://yinipi.github.io/img/back_image.png">
 <meta property="og:image:type" content="image/png">
@@ -18,464 +18,542 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yinipi.github.io/img/back_image.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230b2b22'/%3E%3Crect x='7' y='7' width='10' height='10' stroke='%23e0b872' stroke-width='1.6' fill='none'/%3E%3Cpath d='M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5' stroke='%23e0b872' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='3' fill='%230c1f19'/%3E%3Crect x='7' y='7' width='10' height='10' stroke='%23e6b36e' stroke-width='1.6' fill='none'/%3E%3Cpath d='M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5' stroke='%23e6b36e' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-
-<!-- Correctifs d'affichage (Typographie "Moins Robot" et animation MCU) -->
-<style>
-  /* Adoucir la typographie pour un rendu plus humain et professionnel */
-  .hero h1, .sec-title, .mark {
-    font-family: var(--sans) !important;
-    letter-spacing: -0.02em;
-  }
-  .hero h1 .role {
-    font-family: var(--sans) !important;
-    letter-spacing: 0;
-    font-weight: 600;
-  }
-  .ic-card h3, .tl-item h3, .contact-box h2 {
-    font-family: var(--sans) !important;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  
-  /* Lévitation du MCU */
-  @media (prefers-reduced-motion: no-preference) {
-    .chip { 
-      animation: hero-fade .9s ease .3s forwards, float 6s ease-in-out 1.2s infinite !important; 
-    }
-  }
-</style>
+<script>try{var h=document.documentElement;if(!sessionStorage.getItem('booted')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('boot');setTimeout(function(){if(h.classList.contains('boot')&&!document.querySelector('.boot-screen'))h.classList.remove('boot')},4000)}}catch(e){}</script>
+<script>addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt')});</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head>
-<body data-theme="embedded">
-
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
 <canvas id="pcb-canvas" aria-hidden="true"></canvas>
 
 <header class="topnav">
   <div class="topnav-inner">
-    <a href="#top" class="mark">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <rect x="7" y="7" width="10" height="10" stroke="#e0b872" stroke-width="1.6"/>
-        <path d="M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5" stroke="#e0b872" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      JOSPEN N.
+    <a href="#top" class="mark" aria-label="Jospen Ngalamou Yinipi, retour en haut">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" stroke="#e6b36e" stroke-width="1.6"/><path d="M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5" stroke="#e6b36e" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Jospen Ngalamou
     </a>
-    <nav class="links">
-      <a href="#about">À propos</a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="#about">Profil</a>
       <a href="#skills">Compétences</a>
       <a href="#projects">Projets</a>
       <a href="#experience">Parcours</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a href="#contact" class="navcta">Me contacter</a>
-    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+    <a href="main.pdf" class="navcta" target="_blank" rel="noopener">CV (PDF)</a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
     </button>
   </div>
-  <nav class="mobile-menu">
-    <a href="#about">À propos</a>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Navigation mobile">
+    <a href="#about">Profil</a>
     <a href="#skills">Compétences</a>
     <a href="#projects">Projets</a>
     <a href="#experience">Parcours</a>
     <a href="#contact">Contact</a>
+    <a href="main.pdf" target="_blank" rel="noopener">CV (PDF)</a>
   </nav>
 </header>
 
+<main id="main">
+
+<!-- ============ HERO ============ -->
 <div id="top" class="hero">
-  <div class="hero-grid">
-    <div>
-      <div class="eyebrow-pin"><span class="dot"></span>Recherche de stage (4 mois min.) — Avril 2027</div>
-      <h1>Jospen Ngalamou
-        <span class="role">Élève-Ingénieur Systèmes Embarqués, Cyber &amp; Réseaux</span>
-      </h1>
-      <p class="desc">Je conçois des architectures électroniques matérielles et développe le firmware qui les anime. Des circuits imprimés sous KiCad à l'injection de fautes RF en cybersécurité, j'aime comprendre et sécuriser le fonctionnement des systèmes en profondeur.</p>
-      <div class="ctas">
-        <a href="#projects" class="btn btn-primary">Voir mes projets</a>
-        <a href="main.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-          <span>Consulter le CV (PDF)</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: 2px;">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-            <polyline points="15 3 21 3 21 9"></polyline>
-            <line x1="10" y1="14" x2="21" y2="3"></line>
-          </svg>
-        </a>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="status"><span class="led" aria-hidden="true"></span><span><b>Stage recherché</b> dès avril 2027, 4 mois minimum</span></p>
+        <h1>Jospen <span>Ngalamou Yinipi</span></h1>
+        <p class="role">Élève-ingénieur en systèmes embarqués, Polytech Lille</p>
+        <p class="desc">Je conçois des cartes électroniques sous KiCad et j'écris le firmware qui les fait tourner, du registre AVR jusqu'à l'application Python qui les configure. Mon dernier stage, au laboratoire IRCICA, portait sur l'injection de fautes sur microcontrôleurs.</p>
+        <div class="ctas">
+          <a href="#projects" class="btn btn-primary">Voir les projets</a>
+          <a href="main.pdf" target="_blank" rel="noopener" class="btn btn-ghost">
+            Télécharger le CV
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          </a>
+        </div>
       </div>
+
+      <figure class="pinout" style="margin:0">
+        <svg viewBox="0 0 600 460" role="img" aria-labelledby="pinout-title">
+          <title id="pinout-title">Brochage d'un microcontrôleur : chaque broche porte une de mes compétences</title>
+          <!-- Broches haut : alimentation & horloge -->
+          <g class="pin vert" style="--i:0"><path d="M245 120V86"/><rect x="242" y="80" width="6" height="6"/><text transform="translate(249 72) rotate(-90)">VCC</text></g>
+          <g class="pin vert" style="--i:1"><path d="M282 120V86"/><rect x="279" y="80" width="6" height="6"/><text transform="translate(286 72) rotate(-90)">XTAL1</text></g>
+          <g class="pin vert" style="--i:2"><path d="M318 120V86"/><rect x="315" y="80" width="6" height="6"/><text transform="translate(322 72) rotate(-90)">RESET</text></g>
+          <g class="pin vert" style="--i:3"><path d="M355 120V86"/><rect x="352" y="80" width="6" height="6"/><text transform="translate(359 72) rotate(-90)">GND</text></g>
+
+          <!-- Broches gauche : conception électronique -->
+          <a class="pin" href="#skill-hw" style="--i:4"><path d="M190 150H146"/><rect x="140" y="147" width="6" height="6"/><text x="132" y="154" text-anchor="end">KiCad <tspan class="pn">PB0</tspan></text></a>
+          <a class="pin" href="#skill-hw" style="--i:5"><path d="M190 180H146"/><rect x="140" y="177" width="6" height="6"/><text x="132" y="184" text-anchor="end">LTspice <tspan class="pn">PB1</tspan></text></a>
+          <a class="pin" href="#skill-hw" style="--i:6"><path d="M190 210H146"/><rect x="140" y="207" width="6" height="6"/><text x="132" y="214" text-anchor="end">Routage USB <tspan class="pn">PB2</tspan></text></a>
+          <a class="pin" href="#skill-hw" style="--i:7"><path d="M190 240H146"/><rect x="140" y="237" width="6" height="6"/><text x="132" y="244" text-anchor="end">Analogique <tspan class="pn">PB3</tspan></text></a>
+          <a class="pin" href="#skill-hw" style="--i:8"><path d="M190 270H146"/><rect x="140" y="267" width="6" height="6"/><text x="132" y="274" text-anchor="end">RF 2,4 GHz <tspan class="pn">PB4</tspan></text></a>
+          <a class="pin" href="#skill-hw" style="--i:9"><path d="M190 300H146"/><rect x="140" y="297" width="6" height="6"/><text x="132" y="304" text-anchor="end">Oscilloscope <tspan class="pn">PB5</tspan></text></a>
+
+          <!-- Broches droite : firmware & logiciel -->
+          <a class="pin" href="#skill-fw" style="--i:10"><path d="M410 150H454"/><rect x="454" y="147" width="6" height="6"/><text x="468" y="154"><tspan class="pn">PD0</tspan> C / C++</text></a>
+          <a class="pin" href="#skill-fw" style="--i:11"><path d="M410 180H454"/><rect x="454" y="177" width="6" height="6"/><text x="468" y="184"><tspan class="pn">PD1</tspan> AVR, LUFA</text></a>
+          <a class="pin" href="#skill-fw" style="--i:12"><path d="M410 210H454"/><rect x="454" y="207" width="6" height="6"/><text x="468" y="214"><tspan class="pn">PD2</tspan> STM32, ESP32</text></a>
+          <a class="pin" href="#skill-fw" style="--i:13"><path d="M410 240H454"/><rect x="454" y="237" width="6" height="6"/><text x="468" y="244"><tspan class="pn">PD3</tspan> UART/SPI/I2C</text></a>
+          <a class="pin" href="#skill-sw" style="--i:14"><path d="M410 270H454"/><rect x="454" y="267" width="6" height="6"/><text x="468" y="274"><tspan class="pn">PD4</tspan> Python</text></a>
+          <a class="pin" href="#skill-sw" style="--i:15"><path d="M410 300H454"/><rect x="454" y="297" width="6" height="6"/><text x="468" y="304"><tspan class="pn">PD5</tspan> Linux, Git</text></a>
+
+          <!-- Broches bas : réseau & sécurité -->
+          <a class="pin" href="#skill-net" style="--i:16"><path d="M245 330V364"/><rect x="242" y="364" width="6" height="6"/><text transform="translate(241 380) rotate(90)">TCP/IP</text></a>
+          <a class="pin" href="#skill-net" style="--i:17"><path d="M282 330V364"/><rect x="279" y="364" width="6" height="6"/><text transform="translate(278 380) rotate(90)">Wireshark</text></a>
+          <a class="pin" href="#skill-net" style="--i:18"><path d="M318 330V364"/><rect x="315" y="364" width="6" height="6"/><text transform="translate(314 380) rotate(90)">Fautes RF</text></a>
+          <a class="pin" href="#skill-net" style="--i:19"><path d="M355 330V364"/><rect x="352" y="364" width="6" height="6"/><text transform="translate(351 380) rotate(90)">CTF</text></a>
+
+          <!-- Boîtier -->
+          <rect class="pkg" x="190" y="120" width="220" height="210" rx="4"/>
+          <rect class="pkg-inner" x="202" y="132" width="196" height="186" rx="2"/>
+          <circle class="pin1" cx="214" cy="144" r="4"/>
+          <text class="mark-1" x="300" y="214" text-anchor="middle">J. NGALAMOU</text>
+          <text class="mark-2" x="300" y="238" text-anchor="middle">SE · 2025–2028</text>
+          <text class="mark-3" x="300" y="300" text-anchor="middle">POLYTECH LILLE  FR</text>
+
+          <!-- Signaux en circulation -->
+          <circle class="sig l" cx="190" cy="150" r="2.8" style="--d:0s"/>
+          <circle class="sig l" cx="190" cy="240" r="2.8" style="--d:.9s"/>
+          <circle class="sig l" cx="190" cy="300" r="2.8" style="--d:1.7s"/>
+          <circle class="sig r" cx="410" cy="180" r="2.8" style="--d:.4s"/>
+          <circle class="sig r" cx="410" cy="240" r="2.8" style="--d:1.3s"/>
+          <circle class="sig r" cx="410" cy="270" r="2.8" style="--d:2.1s"/>
+          <circle class="sig b" cx="282" cy="330" r="2.8" style="--d:.7s"/>
+          <circle class="sig b" cx="318" cy="330" r="2.8" style="--d:1.9s"/>
+          <circle class="sig t" cx="282" cy="120" r="2.8" style="--d:1.1s"/>
+        </svg>
+        <figcaption class="pinout-caption">Chaque broche mène à la compétence correspondante.</figcaption>
+      </figure>
     </div>
-    <div class="chip">
-      <svg viewBox="0 0 300 300" fill="none">
-        <rect x="90" y="90" width="120" height="120" rx="2" fill="#0f3629" stroke="#c98a4b" stroke-width="1.5"/>
-        <text x="150" y="145" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e0b872">MCU</text>
-        <text x="150" y="165" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a9c2b4">EMBEDDED</text>
-        <g stroke="#c98a4b" stroke-width="1.4">
-          <path d="M90 105H50M90 135H50M90 165H50M90 195H50"/>
-          <path d="M210 105H250M210 135H250M210 165H250M210 195H250"/>
-          <path d="M110 90V50M140 90V50M170 90V50M190 90V50"/>
-          <path d="M110 210V250M140 210V250M170 210V250M190 210V250"/>
-        </g>
-        <g fill="#e0b872">
-          <circle cx="50" cy="105" r="3"/><circle cx="50" cy="135" r="3"/><circle cx="50" cy="165" r="3"/><circle cx="50" cy="195" r="3"/>
-          <circle cx="250" cy="105" r="3"/><circle cx="250" cy="135" r="3"/><circle cx="250" cy="165" r="3"/><circle cx="250" cy="195" r="3"/>
-          <circle cx="110" cy="50" r="3"/><circle cx="140" cy="50" r="3"/><circle cx="170" cy="50" r="3"/><circle cx="190" cy="50" r="3"/>
-          <circle cx="110" cy="250" r="3"/><circle cx="140" cy="250" r="3"/><circle cx="170" cy="250" r="3"/><circle cx="190" cy="250" r="3"/>
-        </g>
-        <circle class="mcu-pulse mcu-pulse-left" cx="90" cy="135" r="2.4"/>
-        <circle class="mcu-pulse mcu-pulse-right" cx="210" cy="165" r="2.4"/>
-        <circle class="mcu-pulse mcu-pulse-top" cx="140" cy="90" r="2.4"/>
-        <circle class="mcu-pulse mcu-pulse-bottom" cx="170" cy="210" r="2.4"/>
-      </svg>
-    </div>
+
+    <dl class="keyfacts">
+      <div><dt>Formation</dt><dd>Polytech Lille, cycle ingénieur Systèmes embarqués (2025–2028)</dd></div>
+      <div><dt>Dernière expérience</dt><dd>Stage en cybersécurité matérielle, laboratoire IRCICA</dd></div>
+      <div><dt>Distinction</dt><dd>Concours GETEC 2025 : 1<sup>er</sup> prix régional, 2<sup>e</sup> national</dd></div>
+      <div><dt>Basé à</dt><dd>Lille, France</dd></div>
+    </dl>
   </div>
 </div>
 
-<div class="hero-terminal">
-  <div class="term-bar">
-    <span class="dot r"></span><span class="dot a"></span><span class="dot g"></span>
-    <span class="term-path">jospen@embedded-lab: ~</span>
-  </div>
-  <div class="term-body">
-    <div><span class="prompt">$</span> ./init_system.sh</div>
-    <div><span class="ok">[OK]</span> Chargement du bootloader</div>
-    <div><span class="ok">[OK]</span> Détection MCU <span class="dim">— STM32 / ESP32 / AVR</span></div>
-    <div><span class="ok">[OK]</span> Compilation firmware <span class="dim">(gcc -Wall -O2)</span> — done</div>
-    <div><span class="ok">[OK]</span> Vérification sécurité matérielle — pass</div>
-    <div><span class="prompt">$</span> <span class="cursor"></span></div>
-  </div>
-</div>
-
-<hr class="trace">
-
+<!-- ============ PROFIL ============ -->
 <section id="about">
-  <div class="about-grid">
-    <div class="photo-frame" id="photo-frame">
-      <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
-      <img src="img/photo.png" alt="Jospen Ngalamou Yinipi" style="width:100%; height:100%; object-fit:cover;">
-    </div>
-    <button id="photo-remove" style="display:none; margin-top:10px; font-family:var(--mono); font-size:11.5px; color:var(--muted); background:none; border:none; cursor:pointer; text-decoration:underline;">Retirer la photo</button>
+  <div class="wrap about-grid">
+    <figure class="portrait">
+      <img src="img/photo.png" alt="Portrait de Jospen Ngalamou Yinipi" width="560" height="700" loading="lazy">
+    </figure>
     <div class="about-text">
-      <div class="sec-tag">// Profil</div>
-      <h2 class="sec-title">Architecture &amp; Code Embarqué</h2>
-      <p><strong>Élève-ingénieur à Polytech Lille</strong> spécialisé en Systèmes Embarqués, IoT et Cybersécurité, je suis passionné par l'interface complexe entre le hardware et le code.</p>
-      <p>Que ce soit pour manipuler des registres en C, concevoir une application réseau avec des sockets TCP/IP, dessiner les pistes d'une carte mère sous KiCad, ou tester la robustesse d'un microcontrôleur par injection de fautes, j'ai à cœur de maîtriser la chaîne complète. Actuellement basé à Lille, je participe activement à des défis CTF pour affûter ma vision sécurité.</p>
-      <div class="stat-row">
-        <div class="stat"><div class="n">09</div><div class="l">PROJETS MAJEURS</div></div>
-        <div class="stat"><div class="n">07</div><div class="l">CARTES PCB CONÇUES</div></div>
-        <div class="stat"><div class="n">2</div><div class="l">PRIX GETEC 2025</div></div>
-        <div class="stat"><div class="n">2027</div><div class="l">STAGE DÈS AVRIL</div></div>
+      <h2 class="sec-title">Profil</h2>
+      <p>J'aime comprendre un système de bout en bout : <strong>dessiner la carte, la souder, écrire le firmware</strong>, puis chercher comment la faire tomber en panne. Cette dernière partie m'a mené vers la sécurité matérielle, en laboratoire comme en CTF.</p>
+      <p>Avant Polytech Lille, j'ai passé quatre ans à l'IUGET de Douala : classe préparatoire, puis DUT Informatique industrielle obtenu avec mention Bien. J'y ai ensuite dirigé pendant un an le département informatique et projets embarqués du centre de recherche, où j'encadrais les projets étudiants.</p>
+      <p>Mon projet de déshydrateur hybride solaire / secteur, mené là-bas, a remporté le <strong>1<sup>er</sup> prix régional et le 2<sup>e</sup> prix national du concours GETEC 2025</strong>.</p>
+      <div class="seeking">
+        <h3>Ce que je recherche</h3>
+        <p>Un stage de 4 mois minimum à partir d'avril 2027, en conception électronique, développement firmware ou sécurité des systèmes embarqués.</p>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="trace">
-
+<!-- ============ COMPÉTENCES ============ -->
 <section id="skills">
-  <div class="sec-head">
-    <div class="sec-tag">// Arsenal</div>
-    <h2 class="sec-title">Maîtrise Technologique</h2>
-    <p class="sec-sub">Les langages, protocoles et outils que j'utilise pour concevoir et sécuriser des systèmes.</p>
-  </div>
-  
-  <div class="skills-cols">
-    
-    <!-- Bloc 1 : Hardware (Effet Analyseur Logique) -->
-    <div class="skill-block hardware">
-      <h3>Microcontrôleurs &amp; Comms</h3>
-      <ul class="pin-list">
-        <li>STM32, ESP32, Famille AVR</li>
-        <li>Protocoles: I2C, SPI, UART</li>
-        <li>C / C++, Bare-metal, Assembleur</li>
-        <li>Bibliothèque USB (LUFA)</li>
-      </ul>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Compétences</h2>
+      <p class="sec-sub">Chaque domaine renvoie aux projets où je l'ai mis en pratique.</p>
     </div>
-    
-    <!-- Bloc 2 : Cyber (Effet Glitch & Live Capture existant) -->
-    <div class="skill-block cyber">
-      <h3 data-text="Réseaux &amp; Cybersécurité">Réseaux &amp; Cybersécurité</h3>
-      <ul class="pin-list">
-        <li>TCP/IP, Sockets, Wireshark</li>
-        <li>Forgeage de paquets (ARP, Ethernet)</li>
-        <li>Injection de fautes matérielles</li>
-        <li>Analyse CTF &amp; Stéganographie</li>
-      </ul>
-      <div class="cyber-feed" aria-hidden="true">
-        <div class="cyber-feed-bar"><span class="cyber-dot"></span>live_capture.log</div>
-        <div class="cyber-feed-viewport">
-          <div class="cyber-feed-track">
-            <div class="cyber-line"><span class="tag">ARP</span> who-has 192.168.1.1 tell 192.168.1.42</div>
-            <div class="cyber-line"><span class="tag">TCP</span> 10.0.0.7:51234 &gt; 10.0.0.1:443 [SYN]</div>
-            <div class="cyber-line"><span class="tag">TCP</span> 10.0.0.1:443 &gt; 10.0.0.7:51234 [SYN,ACK]</div>
-            <div class="cyber-line"><span class="tag ok">WIRESHARK</span> capture démarrée sur eth0</div>
-            <div class="cyber-line"><span class="tag warn">FAULT-INJECT</span> pulse RF 433MHz — fenêtre synchronisée</div>
-            <div class="cyber-line"><span class="tag ok">CTF</span> flag{r3vers3_3ng1neering} — validé</div>
-            <div class="cyber-line"><span class="tag warn">ALERT</span> réponse ARP non sollicitée — test spoofing OK</div>
-            <div class="cyber-line"><span class="tag">STEG</span> payload extrait de image.png (LSB)</div>
-            <!-- Duplication pour boucle infinie -->
-            <div class="cyber-line"><span class="tag">ARP</span> who-has 192.168.1.1 tell 192.168.1.42</div>
-            <div class="cyber-line"><span class="tag">TCP</span> 10.0.0.7:51234 &gt; 10.0.0.1:443 [SYN]</div>
-            <div class="cyber-line"><span class="tag">TCP</span> 10.0.0.1:443 &gt; 10.0.0.7:51234 [SYN,ACK]</div>
-            <div class="cyber-line"><span class="tag ok">WIRESHARK</span> capture démarrée sur eth0</div>
-            <div class="cyber-line"><span class="tag warn">FAULT-INJECT</span> pulse RF 433MHz — fenêtre synchronisée</div>
-            <div class="cyber-line"><span class="tag ok">CTF</span> flag{r3vers3_3ng1neering} — validé</div>
-            <div class="cyber-line"><span class="tag warn">ALERT</span> réponse ARP non sollicitée — test spoofing OK</div>
-            <div class="cyber-line"><span class="tag">STEG</span> payload extrait de image.png (LSB)</div>
-          </div>
+
+    <div class="skills-table">
+      <div class="skill-row" id="skill-hw">
+        <div>
+          <h3>Conception électronique</h3>
+          <p class="what">Du schéma au fichier Gerber : choix des composants, routage, plans de masse, validation à l'oscilloscope.</p>
+        </div>
+        <ul class="tools">
+          <li>KiCad</li><li>Altium</li><li>Proteus</li><li>LTspice</li><li>Routage USB différentiel</li><li>Antennes RF méandre</li><li>Filtrage actif</li><li>Amplification d'instrumentation</li>
+        </ul>
+        <div class="proof"><b>Mis en pratique dans</b><a href="projects/proj-001.html">HaptiPointer</a><a href="projects/proj-002.html">ECG portable</a><a href="projects/proj-008.html">Pico-ordinateur</a><a href="projects/proj-009.html">Détecteur de fumée</a></div>
+      </div>
+
+      <div class="skill-row" id="skill-fw">
+        <div>
+          <h3>Firmware embarqué</h3>
+          <p class="what">C bare-metal sur AVR et STM32, piles USB, bus série, EEPROM : le logiciel au plus près du matériel.</p>
+        </div>
+        <ul class="tools">
+          <li>C / C++</li><li>Assembleur</li><li>ATmega32U4</li><li>STM32</li><li>ESP32</li><li>LUFA (USB CDC, HID)</li><li>I2C, SPI, UART</li><li>NRF24L01</li>
+        </ul>
+        <div class="proof"><b>Mis en pratique dans</b><a href="projects/proj-001.html">HaptiPointer</a><a href="projects/proj-003.html">Véhicule gestuel</a><a href="projects/proj-005.html">Manette USB</a><a href="projects/proj-006.html">Déshydrateur</a></div>
+        <div class="feed build" aria-hidden="true">
+          <div class="feed-bar">~/firmware $ make flash</div>
+          <div class="feed-viewport"><div class="feed-track">
+            <div class="feed-line"><span class="tag">[CC]</span>src/main.c</div>
+            <div class="feed-line"><span class="tag">[CC]</span>src/drivers/usb_cdc.c</div>
+            <div class="feed-line"><span class="tag">[CC]</span>src/drivers/nrf24.c</div>
+            <div class="feed-line"><span class="tag">[CC]</span>src/eeprom_cfg.c</div>
+            <div class="feed-line"><span class="tag">[LD]</span>build/firmware.elf</div>
+            <div class="feed-line"><span class="tag">[HEX]</span>build/firmware.hex  (14 382 octets)</div>
+            <div class="feed-line"><span class="tag">[DFU]</span>atmega32u4 : écriture flash</div>
+            <div class="feed-line"><span class="tag ok">[OK]</span>flash vérifiée, 0 erreur</div>
+            <div class="feed-line"><span class="tag">[CC]</span>src/main.c</div>
+            <div class="feed-line"><span class="tag">[CC]</span>src/drivers/usb_cdc.c</div>
+            <div class="feed-line"><span class="tag">[CC]</span>src/drivers/nrf24.c</div>
+            <div class="feed-line"><span class="tag">[CC]</span>src/eeprom_cfg.c</div>
+            <div class="feed-line"><span class="tag">[LD]</span>build/firmware.elf</div>
+            <div class="feed-line"><span class="tag">[HEX]</span>build/firmware.hex  (14 382 octets)</div>
+            <div class="feed-line"><span class="tag">[DFU]</span>atmega32u4 : écriture flash</div>
+            <div class="feed-line"><span class="tag ok">[OK]</span>flash vérifiée, 0 erreur</div>
+          </div></div>
         </div>
       </div>
-    </div>
-    
-    <!-- Bloc 3 : Software (Effet Build Log) -->
-    <div class="skill-block software">
-      <h3>Conception &amp; Scripting</h3>
-      <ul class="pin-list">
-        <li>KiCad, Altium, Proteus (Routage)</li>
-        <li>Python (Automatisation)</li>
-        <li>Environnement Linux (Bash)</li>
-        <li>Git &amp; VS Code</li>
-      </ul>
-      <div class="build-feed" aria-hidden="true">
-        <div class="build-feed-bar">~/> make all</div>
-        <div class="build-feed-viewport">
-          <div class="build-feed-track">
-            <div class="build-line"><span class="tag">[CC]</span> src/main.c</div>
-            <div class="build-line"><span class="tag">[CC]</span> src/drivers/usb.c</div>
-            <div class="build-line"><span class="tag">[CC]</span> src/drivers/i2c.c</div>
-            <div class="build-line"><span class="tag">[LD]</span> build/firmware.elf</div>
-            <div class="build-line"><span class="tag">[OBJCOPY]</span> build/firmware.hex</div>
-            <div class="build-line"><span class="tag">[OK]</span> Build successful (0 errors)</div>
-            <div class="build-line"><span class="tag">[GIT]</span> Committing changes...</div>
-            <div class="build-line"><span class="tag">[PUSH]</span> Deploying to production</div>
-            <!-- Duplication pour boucle infinie -->
-            <div class="build-line"><span class="tag">[CC]</span> src/main.c</div>
-            <div class="build-line"><span class="tag">[CC]</span> src/drivers/usb.c</div>
-            <div class="build-line"><span class="tag">[CC]</span> src/drivers/i2c.c</div>
-            <div class="build-line"><span class="tag">[LD]</span> build/firmware.elf</div>
-            <div class="build-line"><span class="tag">[OBJCOPY]</span> build/firmware.hex</div>
-            <div class="build-line"><span class="tag">[OK]</span> Build successful (0 errors)</div>
-            <div class="build-line"><span class="tag">[GIT]</span> Committing changes...</div>
-            <div class="build-line"><span class="tag">[PUSH]</span> Deploying to production</div>
-          </div>
+
+      <div class="skill-row" id="skill-net">
+        <div>
+          <h3>Réseaux et sécurité</h3>
+          <p class="what">Comprendre ce qui circule sur le fil et ce qui arrive quand on perturbe le matériel.</p>
+        </div>
+        <ul class="tools">
+          <li>TCP/IP, sockets</li><li>Wireshark</li><li>Forge de trames ARP, Ethernet</li><li>Injection de fautes RF</li><li>Ethernet, RNDIS</li><li>CTF</li><li>Stéganographie</li>
+        </ul>
+        <div class="proof"><b>Mis en pratique dans</b><a href="#experience">Stage IRCICA</a><a href="projects/proj-008.html">Pico-ordinateur</a></div>
+        <div class="feed" aria-hidden="true">
+          <div class="feed-bar"><span class="rec"></span>capture eth0</div>
+          <div class="feed-viewport"><div class="feed-track">
+            <div class="feed-line"><span class="tag">ARP</span>who-has 192.168.1.1 tell 192.168.1.42</div>
+            <div class="feed-line"><span class="tag">TCP</span>10.0.0.7:51234 &gt; 10.0.0.1:443 [SYN]</div>
+            <div class="feed-line"><span class="tag">TCP</span>10.0.0.1:443 &gt; 10.0.0.7:51234 [SYN, ACK]</div>
+            <div class="feed-line"><span class="tag warn">FAULT</span>impulsion RF synchronisée sur la fenêtre cible</div>
+            <div class="feed-line"><span class="tag bad">GLITCH</span>saut d'instruction détecté, PC = 0x08003A4C</div>
+            <div class="feed-line"><span class="tag warn">ARP</span>réponse non sollicitée : test de spoofing</div>
+            <div class="feed-line"><span class="tag">STEG</span>charge utile extraite de image.png (LSB)</div>
+            <div class="feed-line"><span class="tag ok">CTF</span>flag validé</div>
+            <div class="feed-line"><span class="tag">ARP</span>who-has 192.168.1.1 tell 192.168.1.42</div>
+            <div class="feed-line"><span class="tag">TCP</span>10.0.0.7:51234 &gt; 10.0.0.1:443 [SYN]</div>
+            <div class="feed-line"><span class="tag">TCP</span>10.0.0.1:443 &gt; 10.0.0.7:51234 [SYN, ACK]</div>
+            <div class="feed-line"><span class="tag warn">FAULT</span>impulsion RF synchronisée sur la fenêtre cible</div>
+            <div class="feed-line"><span class="tag bad">GLITCH</span>saut d'instruction détecté, PC = 0x08003A4C</div>
+            <div class="feed-line"><span class="tag warn">ARP</span>réponse non sollicitée : test de spoofing</div>
+            <div class="feed-line"><span class="tag">STEG</span>charge utile extraite de image.png (LSB)</div>
+            <div class="feed-line"><span class="tag ok">CTF</span>flag validé</div>
+          </div></div>
         </div>
       </div>
+
+      <div class="skill-row" id="skill-sw">
+        <div>
+          <h3>Logiciel et outillage</h3>
+          <p class="what">Les applications et scripts autour du matériel : configuration, visualisation, automatisation des tests.</p>
+        </div>
+        <ul class="tools">
+          <li>Python (Tkinter, pySerial)</li><li>C (algorithmique, SDL2)</li><li>Processing</li><li>Linux, Bash</li><li>Git</li><li>VS Code</li>
+        </ul>
+        <div class="proof"><b>Mis en pratique dans</b><a href="projects/proj-001.html">HaptiPointer Studio</a><a href="projects/proj-004.html">Radar</a><a href="projects/proj-005.html">Space Invaders</a><a href="projects/proj-007.html">Mots croisés</a></div>
+      </div>
     </div>
-    
   </div>
 </section>
 
-<hr class="trace">
+<!-- ============ ATELIER 3D : PICO-ORDINATEUR ============ -->
+<section id="atelier" class="atelier" aria-labelledby="atelier-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title" id="atelier-title">Le Pico-ordinateur en 3D</h2>
+      <p class="sec-sub">Les vraies cartes, exportées de KiCad. Faites défiler pour brancher les cartes filles une à une sur la carte mère.</p>
+    </div>
+  </div>
 
+  <div class="scrolly" data-pcb-scene data-base="img/models/">
+    <div class="scrolly-stage">
+      <canvas role="img" aria-label="Assemblage 3D du pico-ordinateur : une carte mère et quatre cartes filles reliées par bus SPI"></canvas>
+      <p class="pv-status">Chargement des cartes 3D…</p>
+    </div>
+
+    <div class="scrolly-steps">
+      <article class="scene-step is-active">
+        <div class="step-card">
+          <p class="step-index">PROJ-008</p>
+          <h3>Cinq cartes, un ordinateur</h3>
+          <p>Un ordinateur modulaire conçu en binôme à Polytech Lille : une carte mère et quatre cartes filles, chacune avec son schéma, son routage et ses fichiers de fabrication.</p>
+          <p>Faites défiler pour l'assembler.</p>
+          <button type="button" class="step-skip" data-skip-assembly>Voir l'assemblage complet</button>
+        </div>
+      </article>
+      <article class="scene-step">
+        <div class="step-card">
+          <p class="step-index">1 / 5</p>
+          <h3>La carte mère</h3>
+          <p>Trois microcontrôleurs, dont un ATmega32U4 et un ATmega16U2, quatre ports USB et quatre connecteurs pour les cartes filles, chacun avec sa propre ligne de sélection SPI.</p>
+          <ul class="chips"><li>TQFP-64, 44 et 32</li><li>USB différentiel</li><li>Bus SPI</li></ul>
+        </div>
+      </article>
+      <article class="scene-step">
+        <div class="step-card">
+          <p class="step-index">2 / 5</p>
+          <h3>La carte mémoire</h3>
+          <p>La plus compacte : une mémoire série en boîtier SOIC-8. Ses broches coudées s'enfichent debout dans J11, sur le bus SPI de la carte mère.</p>
+          <ul class="chips"><li>SOIC-8</li><li>33 × 25 mm</li></ul>
+        </div>
+      </article>
+      <article class="scene-step">
+        <div class="step-card">
+          <p class="step-index">3 / 5</p>
+          <h3>La carte écran</h3>
+          <p>Un microcontrôleur AVR dédié pilote un afficheur LCD 16×2. Elle s'enfiche dans J10 ; le potentiomètre bleu règle le contraste.</p>
+          <ul class="chips"><li>Afficheur 16×2</li><li>TQFP-32</li><li>Réglage du contraste</li></ul>
+        </div>
+      </article>
+      <article class="scene-step">
+        <div class="step-card">
+          <p class="step-index">4 / 5</p>
+          <h3>La carte Ethernet</h3>
+          <p>Un ATmega328P et un contrôleur Ethernet SPI en boîtier SOIC-28, derrière une prise RJ45 à transformateurs intégrés. Elle s'enfiche dans J9.</p>
+          <ul class="chips"><li>ATmega328P</li><li>Ethernet SPI</li><li>RJ45</li></ul>
+        </div>
+      </article>
+      <article class="scene-step">
+        <div class="step-card">
+          <p class="step-index">5 / 5</p>
+          <h3>La carte réseau USB</h3>
+          <p>Elle se présente au PC comme une interface réseau par USB, grâce au protocole RNDIS. Une fois l'écran en place, il recouvre J8 : elle s'y raccorde donc par une nappe.</p>
+          <ul class="chips"><li>RNDIS</li><li>USB</li><li>TQFP-64</li></ul>
+        </div>
+      </article>
+      <article class="scene-step">
+        <div class="step-card">
+          <h3>Le système complet</h3>
+          <p>Cinq cartes routées sous KiCad, sur un bus SPI commun : trois cartes filles s'enfichent sur la carte mère, la quatrième s'y raccorde par une nappe. La page du projet détaille chaque carte, avec ses schémas en PDF.</p>
+          <a class="btn btn-primary" href="projects/proj-008.html">Voir le projet en détail</a>
+          <p class="step-note">La prise RJ45, l'afficheur LCD et la nappe sont modélisés à part : ils manquaient à l'export KiCad.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJETS ============ -->
 <section id="projects">
-  <div class="sec-head">
-    <div class="sec-tag">// Conceptions</div>
-    <h2 class="sec-title">Laboratoire &amp; Projets</h2>
-    <p class="sec-sub">Une sélection de mes conceptions matérielles, logiciels embarqués et outils réseau.</p>
-  </div>
-  <div class="proj-filter" role="group" aria-label="Filtrer les projets">
-    <button class="filter-btn on" data-filter="all">Tous <span>9</span></button>
-    <button class="filter-btn" data-filter="hardware">Électronique &amp; PCB</button>
-    <button class="filter-btn" data-filter="firmware">Firmware embarqué</button>
-    <button class="filter-btn" data-filter="software">Logiciel &amp; algorithmique</button>
-    <button class="filter-btn" data-filter="network">Réseau</button>
-  </div>
-  <div class="proj-grid">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Projets</h2>
+      <p class="sec-sub">Neuf réalisations, de la carte électronique à l'application de bureau. Chaque page détaille la démarche et propose une démonstration interactive.</p>
+    </div>
 
-    <a class="ic-card" href="projects/proj-001.html" data-cat="hardware firmware software" style="--card-accent:#38bdf8">
-      <div class="ic-partno">PROJ-001</div>
-      <h3>HaptiPointer Studio</h3>
-      <p>Développement d'une application de bureau permettant de programmer les timings d'une télécommande de présentation directement dans l'EEPROM via USB.</p>
-      <table class="spec-table">
-        <tr><td class="k">MCU</td><td>ATmega32U4</td></tr>
-        <tr><td class="k">Protocole</td><td>USB CDC (LUFA)</td></tr>
-        <tr><td class="k">Outils</td><td>Python, C</td></tr>
-      </table>
-      <div class="ic-more">Voir le détail du projet</div>
-    </a>
+    <div class="proj-filter" role="group" aria-label="Filtrer les projets">
+      <button class="filter-btn on" data-filter="all" aria-pressed="true">Tous <span>9</span></button>
+      <button class="filter-btn" data-filter="hardware" aria-pressed="false">Électronique et PCB <span>7</span></button>
+      <button class="filter-btn" data-filter="firmware" aria-pressed="false">Firmware <span>3</span></button>
+      <button class="filter-btn" data-filter="software" aria-pressed="false">Logiciel <span>4</span></button>
+      <button class="filter-btn" data-filter="network" aria-pressed="false">Réseau <span>1</span></button>
+    </div>
 
-    <a class="ic-card" href="projects/proj-002.html" data-cat="hardware" style="--card-accent:#fb7185">
-      <div class="ic-partno">PROJ-002</div>
-      <h3>ECG Portable (Acquisition)</h3>
-      <p>Conception matérielle complète pour l'acquisition d'électrocardiogrammes : réalisation du prototypage et du routage de la carte électronique.</p>
-      <table class="spec-table">
-        <tr><td class="k">Hardware</td><td>Circuit imprimé dédié</td></tr>
-        <tr><td class="k">Traitement</td><td>Acquisition signal analogique</td></tr>
-        <tr><td class="k">Outils</td><td>KiCad</td></tr>
-      </table>
-      <div class="ic-more">Voir le détail du projet</div>
-    </a>
+    <div class="proj-grid">
+      <a class="ic-card featured" href="projects/proj-001.html" data-cat="hardware firmware software" style="--card-accent:#6cc6ee">
+        <div class="thumb"><img src="img/main1.png" alt="Rendu 3D de la télécommande émettrice HaptiPointer" loading="lazy"></div>
+        <div class="card-body">
+          <div class="ic-partno">PROJ-001</div>
+          <h3 style="view-transition-name:vt-001">HaptiPointer Studio</h3>
+          <p>Une télécommande de présentation qui vibre aux jalons que l'orateur a programmés. Deux cartes conçues sous KiCad, une liaison radio 2,4&nbsp;GHz et une application Python qui écrit les timings en EEPROM.</p>
+          <ul class="chips"><li>ATmega32U4</li><li>NRF24L01</li><li>USB CDC</li><li>Python</li></ul>
+        </div>
+      </a>
 
-    <a class="ic-card" href="projects/proj-003.html" data-cat="hardware firmware" style="--card-accent:#fb923c">
-      <div class="ic-partno">PROJ-003</div>
-      <h3>Véhicule à Commande Gestuelle</h3>
-      <p>Construction et programmation d'un véhicule robotique piloté à distance par les mouvements de la main, avec traitement des données gyroscopiques.</p>
-      <table class="spec-table">
-        <tr><td class="k">Capteur</td><td>MPU6050 (Gyroscope)</td></tr>
-        <tr><td class="k">Composants</td><td>HC-05 (Bluetooth), L298N, Arduino</td></tr>
-        <tr><td class="k">Outils</td><td>C++</td></tr>
-      </table>
-      <div class="ic-more">Voir le détail du projet</div>
-    </a>
+      <a class="ic-card" href="projects/proj-002.html" data-cat="hardware" style="--card-accent:#f2858f">
+        <div class="thumb"><img src="img/ecg3.jpeg" alt="Écran TFT du moniteur ECG portable" loading="lazy"></div>
+        <div class="card-body">
+          <div class="ic-partno">PROJ-002</div>
+          <h3 style="view-transition-name:vt-002">ECG portable</h3>
+          <p>Extraire un signal cardiaque de l'ordre du millivolt et l'afficher en direct sur écran.</p>
+          <ul class="chips"><li>Ampli d'instrumentation</li><li>Notch 50 Hz</li><li>TFT SPI</li></ul>
+        </div>
+      </a>
 
-    <a class="ic-card" href="projects/proj-004.html" data-cat="hardware software" style="--card-accent:#4ade80">
-      <div class="ic-partno">PROJ-004</div>
-      <h3>Radar de Détection Ultrasons</h3>
-      <p>Système de balayage par capteur ultrason, interfacé avec un affichage radar généré en temps réel sur ordinateur.</p>
-      <table class="spec-table">
-        <tr><td class="k">Environnement</td><td>Processing (IHM)</td></tr>
-        <tr><td class="k">Capteur</td><td>HC-SR04</td></tr>
-        <tr><td class="k">Outils</td><td>Microcontrôleur &amp; Communication série</td></tr>
-      </table>
-      <div class="ic-more">Voir le détail du projet</div>
-    </a>
+      <a class="ic-card" href="projects/proj-003.html" data-cat="hardware firmware" style="--card-accent:#f2a05a">
+        <div class="thumb"><video src="img/car-control.mp4#t=1.5" muted playsinline preload="metadata" aria-label="Véhicule piloté par un gant à centrale inertielle"></video></div>
+        <div class="card-body">
+          <div class="ic-partno">PROJ-003</div>
+          <h3 style="view-transition-name:vt-003">Véhicule à commande gestuelle</h3>
+          <p>Un robot qui suit l'inclinaison du poignet, via centrale inertielle et Bluetooth.</p>
+          <ul class="chips"><li>MPU6050</li><li>HC-05</li><li>L298N</li></ul>
+        </div>
+      </a>
 
-    <a class="ic-card" href="projects/proj-005.html" data-cat="firmware software" style="--card-accent:#e879f9">
-      <div class="ic-partno">PROJ-005</div>
-      <h3>Space Invaders &amp; Manette USB</h3>
-      <p>Développement d'un clone du jeu d'arcade en C et configuration d'une manette matérielle dédiée utilisant la bibliothèque USB LUFA.</p>
-      <table class="spec-table">
-        <tr><td class="k">Logiciel</td><td>C, SDL2 / ncurses</td></tr>
-        <tr><td class="k">Matériel</td><td>Configuration Manette USB (LUFA)</td></tr>
-        <tr><td class="k">Architecture</td><td>Gestion dynamique de la mémoire</td></tr>
-      </table>
-      <div class="ic-more">Voir le détail du projet</div>
-    </a>
+      <a class="ic-card" href="projects/proj-004.html" data-cat="hardware software" style="--card-accent:#7fd3a1">
+        <div class="thumb"><video src="img/radar.mp4#t=2" muted playsinline preload="metadata" aria-label="Affichage radar en temps réel"></video></div>
+        <div class="card-body">
+          <div class="ic-partno">PROJ-004</div>
+          <h3 style="view-transition-name:vt-004">Radar à ultrasons</h3>
+          <p>Un capteur en rotation sur servomoteur et un écran radar temps réel sur PC.</p>
+          <ul class="chips"><li>HC-SR04</li><li>Liaison série</li><li>Processing</li></ul>
+        </div>
+      </a>
 
-    <a class="ic-card" href="projects/proj-006.html" data-cat="hardware" style="--card-accent:#facc15">
-      <div class="ic-partno">PROJ-006</div>
-      <h3>Déshydrateur Alimentaire Hybride</h3>
-      <p>Dimensionnement et conception d'un déshydrateur hybride équipé d'un système de commutation automatique entre l'énergie solaire et le réseau électrique.</p>
-      <table class="spec-table">
-        <tr><td class="k">Microcontrôleur</td><td>Arduino</td></tr>
-        <tr><td class="k">Gestion d'énergie</td><td>Solaire / Secteur</td></tr>
-        <tr><td class="k">Distinctions</td><td>1er Régional · 2e National (GETEC 2025)</td></tr>
-      </table>
-      <div class="ic-more">Voir le détail du projet</div>
-    </a>
+      <a class="ic-card" href="projects/proj-005.html" data-cat="firmware software" style="--card-accent:#d99be8">
+        <div class="thumb"><img src="img/space_2.png" alt="Partie en cours du Space Invaders écrit en C" loading="lazy"></div>
+        <div class="card-body">
+          <div class="ic-partno">PROJ-005</div>
+          <h3 style="view-transition-name:vt-005">Space Invaders et manette USB</h3>
+          <p>Le jeu en C et sa manette, reconnue par l'OS sans pilote grâce au HID.</p>
+          <ul class="chips"><li>C</li><li>SDL2</li><li>LUFA HID</li></ul>
+        </div>
+      </a>
 
-    <a class="ic-card" href="projects/proj-007.html" data-cat="software" style="--card-accent:#a78bfa">
-      <div class="ic-partno">PROJ-007</div>
-      <h3>Générateur de Mots Croisés</h3>
-      <p>Jeu interactif avec génération dynamique de grilles, validation par dictionnaire et logique de résolution en temps réel.</p>
-      <table class="spec-table">
-        <tr><td class="k">Algorithmique</td><td>Backtracking, placement dynamique</td></tr>
-        <tr><td class="k">Validation</td><td>Recherche rapide en dictionnaire</td></tr>
-        <tr><td class="k">Contexte</td><td>Projet universitaire (Lille)</td></tr>
-      </table>
-      <div class="ic-more">Voir le détail du projet</div>
-    </a>
+      <a class="ic-card featured" href="projects/proj-006.html" data-cat="hardware" style="--card-accent:#ecc755">
+        <div class="thumb"><img src="img/hybride.jpeg" alt="Caisson du déshydrateur hybride avec son panneau de commande" loading="lazy"><span class="badge">Prix GETEC 2025</span></div>
+        <div class="card-body">
+          <div class="ic-partno">PROJ-006</div>
+          <h3 style="view-transition-name:vt-006">Déshydrateur alimentaire hybride</h3>
+          <p>Un séchoir qui bascule seul entre panneau solaire et secteur pour ne jamais interrompre le séchage. Du calcul thermique à la carte de commutation, primé au niveau régional et national.</p>
+          <ul class="chips"><li>Arduino</li><li>Électronique de puissance</li><li>Régulation thermique</li></ul>
+        </div>
+      </a>
 
-    <a class="ic-card" href="projects/proj-008.html" data-cat="hardware network" style="--card-accent:#2dd4bf">
-      <div class="ic-partno">PROJ-008</div>
-      <h3>Pico-ordinateur ATmega32U4</h3>
-      <p>Pico-ordinateur modulaire conçu sous KiCad : une carte mère ATmega32U4 et quatre cartes filles (mémoire, RNDIS, Ethernet, écran).</p>
-      <table class="spec-table">
-        <tr><td class="k">Architecture</td><td>Carte mère + 4 cartes filles</td></tr>
-        <tr><td class="k">Réseau</td><td>Ethernet RJ45, RNDIS (USB)</td></tr>
-        <tr><td class="k">Outils</td><td>KiCad (schéma, routage, 3D)</td></tr>
-      </table>
-      <div class="ic-more">Voir le détail du projet</div>
-    </a>
+      <a class="ic-card" href="projects/proj-007.html" data-cat="software" style="--card-accent:#ab9cf0">
+        <div class="thumb contain"><img src="img/cross2.png" alt="Grille de mots croisés générée dans le terminal" loading="lazy"></div>
+        <div class="card-body">
+          <div class="ic-partno">PROJ-007</div>
+          <h3 style="view-transition-name:vt-007">Générateur de mots croisés</h3>
+          <p>Des grilles générées par backtracking et validées contre un dictionnaire.</p>
+          <ul class="chips"><li>C</li><li>Backtracking</li><li>CLI</li></ul>
+        </div>
+      </a>
 
-    <a class="ic-card" href="projects/proj-009.html" data-cat="hardware" style="--card-accent:#f87171">
-      <div class="ic-partno">PROJ-009</div>
-      <h3>Détecteur de Fumée Analogique</h3>
-      <p>Conception, simulation (LTspice) et réalisation d'une chaîne d'instrumentation 100% analogique : de l'acquisition infrarouge à la génération d'une alarme audio.</p>
-      <table class="spec-table">
-        <tr><td class="k">Traitement</td><td>AOP (LM324), Trigger, Filtre Ordre 3</td></tr>
-        <tr><td class="k">Simulation</td><td>LTspice</td></tr>
-        <tr><td class="k">Outils</td><td>KiCad, Oscilloscope</td></tr>
-      </table>
-      <div class="ic-more">Voir le détail du projet</div>
-    </a>
+      <a class="ic-card featured" href="projects/proj-008.html" data-cat="hardware network" style="--card-accent:#5fd1c0">
+        <div class="thumb"><img src="img/motherboard_3d.png" alt="Rendu 3D de la carte mère du pico-ordinateur" loading="lazy"></div>
+        <div class="card-body">
+          <div class="ic-partno">PROJ-008</div>
+          <h3 style="view-transition-name:vt-008">Pico-ordinateur modulaire</h3>
+          <p>Une carte mère ATmega32U4 et quatre cartes filles : mémoire, RNDIS, Ethernet et écran. Schémas, routage et rendus 3D réalisés sous KiCad.</p>
+          <ul class="chips"><li>KiCad</li><li>Ethernet RJ45</li><li>RNDIS</li><li>5 cartes</li></ul>
+        </div>
+      </a>
 
+      <a class="ic-card" href="projects/proj-009.html" data-cat="hardware" style="--card-accent:#ef8a74">
+        <div class="thumb"><img src="img/sensor_final.jpeg" alt="Montage du détecteur de fumée analogique sur breadboard" loading="lazy"></div>
+        <div class="card-body">
+          <div class="ic-partno">PROJ-009</div>
+          <h3 style="view-transition-name:vt-009">Détecteur de fumée analogique</h3>
+          <p>Aucun microcontrôleur : toute la logique et la sirène 800&nbsp;Hz sont faites d'AOP.</p>
+          <ul class="chips"><li>LM324</li><li>LTspice</li><li>Filtre d'ordre 3</li></ul>
+        </div>
+      </a>
+    </div>
   </div>
 </section>
 
-<hr class="trace">
-
+<!-- ============ PARCOURS ============ -->
 <section id="experience">
-  <div class="sec-head">
-    <div class="sec-tag">// Trajectoire</div>
-    <h2 class="sec-title">Missions &amp; Académique</h2>
-  </div>
-  <div class="exp-grid">
-    <div class="timeline">
-      <div class="tl-item cyber">
-        <div class="tl-date">Juin 2026 — Juil. 2026</div>
-        <h3>Laboratoire IRCICA (Univ. Lille)</h3>
-        <div class="tl-role">Stagiaire en Cybersécurité Matérielle</div>
-        <p>Mise en œuvre d'un système d'injection de fautes par illumination RF sur microcontrôleurs. Automatisation des tests et acquisition de données en Python.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">2025 — 2028</div>
-        <h3>Polytech Lille</h3>
-        <div class="tl-role">Cycle Ingénieur - Systèmes Embarqués, Cybersécurité &amp; Réseaux</div>
-        <p>Spécialisation Internet des Objets (IoT), architecture matérielle et protocoles de communication.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Oct. 2024 — Juil. 2025</div>
-        <h3>Centre de Recherche de l'IUGET (Douala)</h3>
-        <div class="tl-role">Responsable Dépt. Informatique &amp; Projets Embarqués</div>
-        <p>Conception matérielle, développement logiciel orienté IoT et encadrement technique des projets étudiants.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Juin 2023 — Août 2023</div>
-        <h3>Wokbud</h3>
-        <div class="tl-role">Stagiaire Développeur Python</div>
-        <p>Conception et développement de scripts d'automatisation pour les processus internes en Python.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">2021 — 2025</div>
-        <h3>Institut Universitaire des Grandes Écoles des Tropiques (IUGET)</h3>
-        <div class="tl-role">Classe Préparatoire &amp; DUT Informatique Industrielle</div>
-        <p>Obtenu avec Mention Bien. Acquisition de bases solides en électronique, logique séquentielle/combinatoire, et programmation industrielle.</p>
-      </div>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Parcours</h2>
+      <p class="sec-sub">De Douala à Lille, de l'informatique industrielle à la sécurité des systèmes embarqués.</p>
     </div>
+    <div class="exp-grid">
+      <ol class="timeline">
+        <li class="tl-item current">
+          <div class="tl-date">2025 – 2028<span class="tl-kind">Formation, en cours</span></div>
+          <div>
+            <h3>Polytech Lille</h3>
+            <div class="tl-role">Cycle ingénieur Systèmes embarqués</div>
+            <p>Architecture matérielle, IoT, réseaux et protocoles de communication, cybersécurité.</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-date">Juin – juil. 2026<span class="tl-kind">Stage</span></div>
+          <div>
+            <h3>Laboratoire IRCICA, Université de Lille</h3>
+            <div class="tl-role">Stagiaire en cybersécurité matérielle</div>
+            <p>Mise en œuvre d'un banc d'injection de fautes par illumination RF sur microcontrôleurs. Automatisation des campagnes de test et de l'acquisition des données en Python.</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-date">2025<span class="tl-kind">Distinction</span></div>
+          <div>
+            <h3>Concours GETEC</h3>
+            <div class="tl-role">1<sup>er</sup> prix régional, 2<sup>e</sup> prix national</div>
+            <p>Pour le <a href="projects/proj-006.html" style="color:var(--copper-bright)">déshydrateur hybride solaire / secteur</a>, présenté et défendu devant un jury technique.</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-date">Oct. 2024 – juil. 2025<span class="tl-kind">Poste</span></div>
+          <div>
+            <h3>Centre de recherche de l'IUGET, Douala</h3>
+            <div class="tl-role">Responsable du département informatique et projets embarqués</div>
+            <p>Conception matérielle, développement logiciel orienté IoT et encadrement technique des projets étudiants.</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-date">Juin – août 2023<span class="tl-kind">Stage</span></div>
+          <div>
+            <h3>Wokbud</h3>
+            <div class="tl-role">Stagiaire développeur Python</div>
+            <p>Scripts d'automatisation des processus internes.</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-date">2021 – 2025<span class="tl-kind">Formation</span></div>
+          <div>
+            <h3>IUGET, Douala</h3>
+            <div class="tl-role">Classe préparatoire et DUT Informatique industrielle, mention Bien</div>
+            <p>Électronique, logique combinatoire et séquentielle, programmation industrielle.</p>
+          </div>
+        </li>
+      </ol>
 
-    <div class="globe-wrap">
-      <canvas id="globe-canvas" aria-hidden="true"></canvas>
-      <div class="globe-caption">
-        <span class="globe-pin"><span class="globe-dot" style="background:#f5a623; box-shadow:0 0 8px #f5a623;"></span>Douala, Cameroun</span>
-        <span class="globe-pin"><span class="globe-dot"></span>Lille, France</span>
+      <div class="globe-wrap">
+        <canvas id="globe-canvas" role="img" aria-label="Globe montrant le trajet de Douala, au Cameroun, à Lille, en France"></canvas>
+        <div class="globe-caption">
+          <span class="globe-pin"><span class="globe-dot douala"></span>Douala, Cameroun<em>2021 – 2025</em></span>
+          <span class="globe-pin"><span class="globe-dot"></span>Lille, France<em>depuis 2025</em></span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="trace">
-
+<!-- ============ CONTACT ============ -->
 <section id="contact">
-  <div class="contact-box">
-    <h2>Discutons de votre prochain projet</h2>
-    <p>À la recherche d'un stage de 4 mois minimum à partir d'avril 2027. N'hésitez pas à me contacter pour échanger sur mes projets ou la cybersécurité embarquée.</p>
-    <div class="contact-links">
-      <a href="mailto:jospenngalamou@gmail.com">jospenngalamou@gmail.com</a>
-      <a href="https://www.linkedin.com/in/jospen-ngalamou-8a8695231/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/yinipi" target="_blank" rel="noopener">GitHub</a>
-      <a href="tel:+33753326020">+33 7 53 32 60 20</a>
+  <div class="wrap contact-grid">
+    <div class="contact-intro">
+      <h2 class="sec-title">Contact</h2>
+      <p>Une offre de stage, un projet, une question sur l'une de mes réalisations : écrivez-moi, je réponds sous 48&nbsp;h.</p>
+      <ul class="contact-list">
+        <li><span>E-mail</span><a href="mailto:jospenngalamou@gmail.com">jospenngalamou@gmail.com</a></li>
+        <li><span>Téléphone</span><a href="tel:+33753326020">+33 7 53 32 60 20</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/jospen-ngalamou-8a8695231/" target="_blank" rel="noopener">jospen-ngalamou</a></li>
+        <li><span>GitHub</span><a href="https://github.com/yinipi" target="_blank" rel="noopener">github.com/yinipi</a></li>
+        <li><span>CV</span><a href="main.pdf" target="_blank" rel="noopener">Télécharger le CV (PDF)</a></li>
+      </ul>
     </div>
-
-    <div class="contact-divider">ou écris-moi directement</div>
 
     <form class="contact-form" action="https://formspree.io/f/xqpkroge" method="POST">
       <label for="name">Nom</label>
-      <input type="text" id="name" name="name" required>
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" required>
+      <input type="text" id="name" name="name" autocomplete="name" required>
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
       <label for="message">Message</label>
       <textarea id="message" name="message" required></textarea>
-      <button type="submit">Envoyer le message</button>
-      <p class="form-note">Réponse sous 48 h.</p>
+      <button type="submit" class="btn btn-primary">Envoyer le message</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
 
+</main>
+
 <footer>
-  © 2026 Jospen Ngalamou Yinipi — Construit avec passion.
-  <div class="wd-line"><button id="wdt-trigger" class="watchdog-trigger" type="button">[ WARNING: Do not trigger Watchdog ]</button></div>
+  <div class="wrap">
+    <span>© 2026 Jospen Ngalamou Yinipi</span>
+    <span class="wd-line"><button id="wdt-trigger" class="watchdog-trigger" type="button">[ ne pas déclencher le watchdog ]</button></span>
+  </div>
 </footer>
 
-<div id="kernel-panic" class="hidden">
+<div id="kernel-panic" class="hidden" role="alertdialog" aria-label="Simulation de plantage">
   <pre><span class="hf">KERNEL PANIC — Hard Fault Exception</span>
 ------------------------------------------
 
@@ -493,6 +571,7 @@ CFSR = 0x00008200   HFSR = 0x40000000
 
 <button class="back-to-top" aria-label="Retour en haut">↑</button>
 <script src="main.js" defer></script>
-
+<script src="immersion.js" defer></script>
+<script type="module" src="pcb3d.js"></script>
 </body>
 </html>
