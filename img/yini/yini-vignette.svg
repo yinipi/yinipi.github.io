@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="Logo Yini">
+  <defs>
+    <pattern id="grille" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ECE7DA" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="420" fill="#0a1813"/>
+  <rect width="800" height="420" fill="url(#grille)"/>
+  <g transform="translate(250 112) scale(1.47)">
+    <path d="M8 36L38 96M60 36L38 96Q31 118 54 118H174M86 36V96M112 96V36M112 62A24 24 0 0 1 160 62V96M186 36V96" fill="none" stroke="#ECE7DA" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="86" cy="14" r="8" fill="#ECE7DA"/>
+    <circle cx="186" cy="14" r="8" fill="#ECE7DA"/>
+    <circle cx="188" cy="118" r="15" fill="#12C27A" opacity="0.3"/>
+    <circle cx="188" cy="118" r="9" fill="#12C27A"/>
+  </g>
+</svg>

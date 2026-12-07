@@ -30,6 +30,7 @@
     ['007', 'Générateur de mots croisés', 'backtracking en C'],
     ['008', 'Pico-ordinateur modulaire', 'cinq cartes KiCad sur bus SPI'],
     ['009', 'Détecteur de fumée analogique', 'logique et sirène 800 Hz en AOP'],
+    ['010', 'Identité Yini', 'nom, logo animé et charte de ma marque'],
   ];
 
   /* ---------------------------------------------------------------
@@ -86,7 +87,22 @@
     bar('Vérif.', 1020);
     at(1310, () => line('ok', '32 768 octets écrits et vérifiés.'));
     at(1440, () => line('pwr', 'Mise sous tension…'));
-    at(1680, finish);
+    // Sous tension : l'écran s'efface et le logo Yini se trace, puis sa pastille s'allume
+    at(1580, () => {
+      const y = D.createElement('div');
+      y.className = 'boot-yini';
+      const d = (path, delay, dur) => `<path class="yb-d" pathLength="1" d="${path}" style="animation-delay:${delay}s;animation-duration:${dur}s"/>`;
+      y.innerHTML = '<svg viewBox="0 0 204 136" aria-hidden="true"><g fill="none" stroke="#ECE7DA" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">'
+        + d('M8 36L38 96', .08, .26) + d('M60 36L38 96', .19, .26) + d('M86 36V96', .34, .22) + d('M112 96V36', .41, .22)
+        + d('M112 62A24 24 0 0 1 160 62V96', .52, .26) + d('M186 36V96', .6, .22) + d('M38 96Q31 118 54 118H174', .9, .45)
+        + '</g><circle class="yb-p" cx="86" cy="14" r="8" fill="#ECE7DA" style="animation-delay:.75s"/>'
+        + '<circle class="yb-p" cx="186" cy="14" r="8" fill="#ECE7DA" style="animation-delay:.82s"/>'
+        + '<circle class="yb-g" cx="188" cy="118" r="15" fill="#12C27A" style="animation-delay:1.35s,2s"/>'
+        + '<circle class="yb-p" cx="188" cy="118" r="9" fill="#12C27A" style="animation-delay:1.31s"/></svg>';
+      scr.classList.add('yini');
+      scr.appendChild(y);
+    });
+    at(3480, finish);
   }
 
   /* ---------------------------------------------------------------
@@ -459,6 +475,7 @@
     '006': ['CH1  bascule solaire / secteur', (x, t) => ((Math.floor((x - t * 0.18) * 2.5) & 1) ? 0.62 * Math.sin(2 * Math.PI * x * 14) : 0.42 + 0.03 * Math.sin(2 * Math.PI * x * 60))],
     '007': ['CH1  profondeur du backtracking', (x, t) => { const k = Math.floor((x - t * 0.3) * 30); return -0.78 + (SEARCH[((k % 64) + 64) % 64] / 7) * 1.56; }],
     '008': ['CH1  SCK   CH2  MOSI', (x, t) => { const k = Math.floor((x - t * 0.25) * 48); const sck = k & 1; const bit = (Math.floor(hash(Math.floor(k / 16) + 77) * 256) >> ((k >> 1) & 7)) & 1; return [0.22 + 0.55 * sck, -0.88 + 0.55 * bit]; }],
+    '010': ['CH1  LED pastille  mise sous tension', (x, t) => { const p = frac(x * 1.2 - t * 0.25); return p < 0.35 ? -0.7 : 0.5 + 0.22 * Math.exp(-(p - 0.35) * 16) * Math.sin((p - 0.35) * 80); }],
     '009': ['CH1  sirène 800 Hz modulée', (x, t) => (Math.sin(2 * Math.PI * (x * (9 + 5 * Math.sin(t * 2.2)) - t * 3)) > 0 ? 0.6 : -0.6)],
   };
 
