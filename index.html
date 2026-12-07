@@ -18,7 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yinipi.github.io/img/back_image.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='3' fill='%230c1f19'/%3E%3Crect x='7' y='7' width='10' height='10' stroke='%23e6b36e' stroke-width='1.6' fill='none'/%3E%3Cpath d='M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5' stroke='%23e6b36e' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="img/yini/favicon.svg">
+<link rel="apple-touch-icon" href="img/yini/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,7 +35,7 @@
 <header class="topnav">
   <div class="topnav-inner">
     <a href="#top" class="mark" aria-label="Jospen Ngalamou Yinipi, retour en haut">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" stroke="#e6b36e" stroke-width="1.6"/><path d="M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5" stroke="#e6b36e" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="yini-logo" width="45" height="30" viewBox="0 0 204 136" aria-hidden="true"><path d="M8 36L38 96M60 36L38 96Q31 118 54 118H174M86 36V96M112 96V36M112 62A24 24 0 0 1 160 62V96M186 36V96" fill="none" stroke="#ECE7DA" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="14" r="9" fill="#ECE7DA"/><circle cx="186" cy="14" r="9" fill="#ECE7DA"/><circle cx="188" cy="118" r="11" fill="#12C27A"/></svg><span class="mark-sep" aria-hidden="true"></span>
       Jospen Ngalamou
     </a>
     <nav class="links" aria-label="Navigation principale">
@@ -341,15 +342,16 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 class="sec-title">Projets</h2>
-      <p class="sec-sub">Neuf réalisations, de la carte électronique à l'application de bureau. Chaque page détaille la démarche et propose une démonstration interactive.</p>
+      <p class="sec-sub">Dix réalisations, de la carte électronique à l'identité de marque. Chaque page détaille la démarche et propose une démonstration interactive.</p>
     </div>
 
     <div class="proj-filter" role="group" aria-label="Filtrer les projets">
-      <button class="filter-btn on" data-filter="all" aria-pressed="true">Tous <span>9</span></button>
+      <button class="filter-btn on" data-filter="all" aria-pressed="true">Tous <span>10</span></button>
       <button class="filter-btn" data-filter="hardware" aria-pressed="false">Électronique et PCB <span>7</span></button>
       <button class="filter-btn" data-filter="firmware" aria-pressed="false">Firmware <span>3</span></button>
       <button class="filter-btn" data-filter="software" aria-pressed="false">Logiciel <span>4</span></button>
       <button class="filter-btn" data-filter="network" aria-pressed="false">Réseau <span>1</span></button>
+      <button class="filter-btn" data-filter="design" aria-pressed="false">Design <span>1</span></button>
     </div>
 
     <div class="proj-grid">
@@ -442,6 +444,16 @@
           <ul class="chips"><li>LM324</li><li>LTspice</li><li>Filtre d'ordre 3</li></ul>
         </div>
       </a>
+
+      <a class="ic-card" href="projects/proj-010.html" data-cat="design" style="--card-accent:#12C27A">
+        <div class="thumb"><img src="img/yini/yini-vignette.svg" alt="Logo Yini : le mot yini dessiné d'un trait, la queue du y finit sur une pastille verte" loading="lazy"><span class="badge yini-badge">Nouveau</span></div>
+        <div class="card-body">
+          <div class="ic-partno">PROJ-010</div>
+          <h3 style="view-transition-name:vt-010">Identité Yini</h3>
+          <p>Création de ma marque : recherche du nom, logo « Fil », icône, charte et animation du logo.</p>
+          <ul class="chips"><li>Identité visuelle</li><li>SVG</li><li>Animation</li></ul>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -461,6 +473,14 @@
             <h3>Polytech Lille</h3>
             <div class="tl-role">Cycle ingénieur Systèmes embarqués</div>
             <p>Architecture matérielle, IoT, réseaux et protocoles de communication, cybersécurité.</p>
+          </div>
+        </li>
+        <li class="tl-item current">
+          <div class="tl-date">Depuis 2026<span class="tl-kind">Indépendant</span></div>
+          <div>
+            <h3>Yini</h3>
+            <div class="tl-role">Activité indépendante : électronique et sites web</div>
+            <p>Cartes électroniques sur mesure, sites et applications pour des particuliers.</p>
           </div>
         </li>
         <li class="tl-item">
@@ -529,6 +549,10 @@
         <li><span>GitHub</span><a href="https://github.com/yinipi" target="_blank" rel="noopener">github.com/yinipi</a></li>
         <li><span>CV</span><a href="main.pdf" target="_blank" rel="noopener">Télécharger le CV (PDF)</a></li>
       </ul>
+      <div class="yini-note">
+        <svg width="60" height="40" viewBox="0 0 204 136" aria-hidden="true"><path d="M8 36L38 96M60 36L38 96Q31 118 54 118H174M86 36V96M112 96V36M112 62A24 24 0 0 1 160 62V96M186 36V96" fill="none" stroke="#ECE7DA" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="14" r="9" fill="#ECE7DA"/><circle cx="186" cy="14" r="9" fill="#ECE7DA"/><circle cx="188" cy="118" r="11" fill="#12C27A"/></svg>
+        <p><b>Un projet perso ?</b> Site, appli ou montage électronique : je le réalise aussi en indépendant, sous le nom <a href="projects/proj-010.html">Yini</a>.</p>
+      </div>
     </div>
 
     <form class="contact-form" action="https://formspree.io/f/xqpkroge" method="POST">
@@ -548,7 +572,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Jospen Ngalamou Yinipi</span>
+    <span class="foot-brand"><svg width="33" height="22" viewBox="0 0 204 136" aria-hidden="true"><path d="M8 36L38 96M60 36L38 96Q31 118 54 118H174M86 36V96M112 96V36M112 62A24 24 0 0 1 160 62V96M186 36V96" fill="none" stroke="#B0C1B7" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="14" r="10" fill="#B0C1B7"/><circle cx="186" cy="14" r="10" fill="#B0C1B7"/><circle cx="188" cy="118" r="12" fill="#12C27A"/></svg>© 2026 Jospen Ngalamou Yinipi</span>
     <span class="wd-line"><button id="wdt-trigger" class="watchdog-trigger" type="button">[ ne pas déclencher le watchdog ]</button></span>
   </div>
 </footer>
