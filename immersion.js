@@ -31,6 +31,8 @@
     ['008', 'Pico-ordinateur modulaire', 'cinq cartes KiCad sur bus SPI'],
     ['009', 'Détecteur de fumée analogique', 'logique et sirène 800 Hz en AOP'],
     ['010', 'Identité Yini', 'nom, logo animé et charte de ma marque'],
+    ['011', 'Braise', 'appli sociale de musculation, avatar 3D (en cours)'],
+    ['012', 'Mboasso', 'gestion des associations et des tontines (en cours)'],
   ];
 
   /* ---------------------------------------------------------------
@@ -475,6 +477,8 @@
     '006': ['CH1  bascule solaire / secteur', (x, t) => ((Math.floor((x - t * 0.18) * 2.5) & 1) ? 0.62 * Math.sin(2 * Math.PI * x * 14) : 0.42 + 0.03 * Math.sin(2 * Math.PI * x * 60))],
     '007': ['CH1  profondeur du backtracking', (x, t) => { const k = Math.floor((x - t * 0.3) * 30); return -0.78 + (SEARCH[((k % 64) + 64) % 64] / 7) * 1.56; }],
     '008': ['CH1  SCK   CH2  MOSI', (x, t) => { const k = Math.floor((x - t * 0.25) * 48); const sck = k & 1; const bit = (Math.floor(hash(Math.floor(k / 16) + 77) * 256) >> ((k >> 1) & 7)) & 1; return [0.22 + 0.55 * sck, -0.88 + 0.55 * bit]; }],
+    '011': ['CH1  séries de la séance', (x, t) => { const p = frac(x * 4 - t * 0.5); const k = Math.floor(x * 4 - t * 0.5); const h = 0.35 + 0.35 * hash(k + 3); return p < 0.55 ? -0.7 + (h + 0.7) * Math.abs(Math.sin(Math.PI * p / 0.11)) * (p < 0.55 ? 1 : 0) : -0.7; }],
+    '012': ['CH1  caisse de la tontine', (x, t) => { const p = frac(x * 0.9 - t * 0.12); return -0.75 + Math.floor(p * 9) * 0.17; }],
     '010': ['CH1  LED pastille  mise sous tension', (x, t) => { const p = frac(x * 1.2 - t * 0.25); return p < 0.35 ? -0.7 : 0.5 + 0.22 * Math.exp(-(p - 0.35) * 16) * Math.sin((p - 0.35) * 80); }],
     '009': ['CH1  sirène 800 Hz modulée', (x, t) => (Math.sin(2 * Math.PI * (x * (9 + 5 * Math.sin(t * 2.2)) - t * 3)) > 0 ? 0.6 : -0.6)],
   };
